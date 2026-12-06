@@ -50,6 +50,14 @@
   h2.section { font-size:26px; margin:56px 0 8px; }
   details { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:10px 0; }
   summary { cursor:pointer; font-weight:600; }
+  button.btn { font:inherit; font-weight:600; cursor:pointer; background:none; }
+  button.btn-main { background:var(--accent); border:0; }
+  .contact-box { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:-12px 0 28px; padding:14px 18px; background:var(--surface); border:1px solid var(--line); border-radius:10px; width:fit-content; max-width:100%; }
+  .contact-box[hidden] { display:none; }
+  .contact-box .btn { padding:8px 16px; }
+  .contact-mail { font:600 17px/1.4 ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
+  footer .contact-mail { font-size:14px; }
+  .link-copy { font:inherit; font-size:13px; color:var(--accent); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
   footer { border-top:1px solid var(--line); margin-top:56px; padding:28px 0 40px; color:var(--muted); font-size:14px; }
 </style>
 </head>
@@ -63,7 +71,12 @@
     <div class="cta">
       <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb">Add to Chrome, it's free</a>
       <a class="btn btn-alt" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
-      <a class="btn btn-alt" href="mailto:raidertraiders@gmail.com?subject=ArcTrader">&#9993; Contact</a>
+      <button type="button" class="btn btn-alt" id="contact-btn" aria-expanded="false" aria-controls="contact-box">&#9993; Contact</button>
+    </div>
+    <div class="contact-box" id="contact-box" hidden>
+      <span>Write to me at</span>
+      <code class="contact-mail">raidertraiders@gmail.com</code>
+      <button type="button" class="btn btn-main btn-copy" data-copy="raidertraiders@gmail.com">Copy</button>
     </div>
     <img class="shot" src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
   </section>
@@ -94,8 +107,37 @@
   <footer>
     ArcTrader is an unofficial fan tool. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners.
     &middot; <a href="privacy-policy.html">Privacy policy</a>
-    &middot; <a href="mailto:raidertraiders@gmail.com?subject=ArcTrader">Contact: raidertraiders@gmail.com</a>
+    &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy btn-copy" data-copy="raidertraiders@gmail.com">Copy</button>
   </footer>
 </div>
+<script>
+(function () {
+  var btn = document.getElementById("contact-btn");
+  var box = document.getElementById("contact-box");
+  btn.addEventListener("click", function () {
+    box.hidden = !box.hidden;
+    btn.setAttribute("aria-expanded", String(!box.hidden));
+  });
+  document.querySelectorAll(".btn-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      var done = function () {
+        var old = b.textContent;
+        b.textContent = "Copied!";
+        setTimeout(function () { b.textContent = old; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
