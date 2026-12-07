@@ -42,11 +42,11 @@
   .btn-main { background:var(--accent); color:#111; }
   .btn-alt { border:1px solid var(--line); color:var(--text); }
   .shot { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin:40px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:18px; margin:40px 0; }
   .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
   .card h2 { font-size:18px; margin:0 0 8px; }
   .card p { margin:0; color:var(--muted); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:16px; margin:24px 0 48px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:16px; margin:24px 0 48px; }
   h2.section { font-size:26px; margin:56px 0 8px; }
   details { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:10px 0; }
   summary { cursor:pointer; font-weight:600; }
@@ -58,6 +58,9 @@
   .contact-mail { font:600 17px/1.4 ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
   footer .contact-mail { font-size:14px; }
   .link-copy { font:inherit; font-size:13px; color:var(--accent); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
+  .btn-ff { border:1px solid var(--line); color:var(--text); }
+  .btn-ff.is-soon { opacity:.6; cursor:default; }
+  .btn-ff .soon { font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px; }
   footer { border-top:1px solid var(--line); margin-top:56px; padding:28px 0 40px; color:var(--muted); font-size:14px; }
 </style>
 </head>
@@ -67,14 +70,16 @@
 
   <section class="hero">
     <h1>The ARC Raiders trading tool for MetaForge</h1>
-    <p class="lead">See live market prices, find underpriced deals, check any item's price history and run all your MetaForge trades from one dashboard. Free Chrome extension.</p>
+    <p class="lead">ArcTrader puts the whole MetaForge market on one screen. Spot cheap listings before anyone else does, check what an item really sells for, and handle your own trades without jumping between tabs. It's free, and it works with the MetaForge account you already have.</p>
     <div class="cta">
       <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb">Add to Chrome, it's free</a>
+      <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
+      <a class="btn btn-ff" id="firefox-btn" data-amo-url="">Add to Firefox</a>
       <a class="btn btn-alt" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
       <button type="button" class="btn btn-alt" id="contact-btn" aria-expanded="false" aria-controls="contact-box">&#9993; Contact</button>
     </div>
     <div class="contact-box" id="contact-box" hidden>
-      <span>Write to me at</span>
+      <span>Questions, bugs or ideas? Write to</span>
       <code class="contact-mail">raidertraiders@gmail.com</code>
       <button type="button" class="btn btn-main btn-copy" data-copy="raidertraiders@gmail.com">Copy</button>
     </div>
@@ -82,12 +87,12 @@
   </section>
 
   <div class="grid">
-    <div class="card"><h2>Live market prices</h2><p>Every ARC Raiders listing on MetaForge in one fast table, rated against the 1-day and 5-day market median.</p></div>
-    <div class="card"><h2>Best deals and vendor flips</h2><p>Underpriced offers sorted by how much you save, and items listed below what the in-game vendor pays.</p></div>
-    <div class="card"><h2>Price history</h2><p>Price chart for every item from 1 day to 3 months, plus when most new listings appear.</p></div>
-    <div class="card"><h2>Sniper alerts</h2><p>Watch items and get a sound and pop-up the moment a cheap listing shows up.</p></div>
-    <div class="card"><h2>Your trades in one place</h2><p>Inventory with one-click sell, My Listings, live Trade Chat and a Profit Tracker, using your existing MetaForge login.</p></div>
-    <div class="card"><h2>Always up to date</h2><p>New items from each season are picked up automatically. Your data stays in your browser: no ads, no tracking.</p></div>
+    <div class="card"><h2>Live market prices</h2><p>Every MetaForge listing in one fast table, each one compared with what the item usually goes for over the last day and the last five days.</p></div>
+    <div class="card"><h2>Best deals and vendor flips</h2><p>Cheap offers sorted by how much you save, plus items people list for less than the in-game vendor pays.</p></div>
+    <div class="card"><h2>Price history</h2><p>Charts from one day to three months for every item, so you can tell a real bargain from a normal price. You also see what time of day most listings go up.</p></div>
+    <div class="card"><h2>Sniper alerts</h2><p>Pick the items you're hunting for. When a cheap one shows up, you hear a sound and get a pop-up right away.</p></div>
+    <div class="card"><h2>Your trades in one place</h2><p>Sell from your inventory in a click, keep an eye on your listings, chat with other traders and track your profit. Just stay logged in to MetaForge as usual.</p></div>
+    <div class="card"><h2>Keeps up with the game</h2><p>New items from each season show up on their own, so you don't have to wait for an update.</p></div>
   </div>
 
   <h2 class="section">Screenshots</h2>
@@ -99,10 +104,11 @@
   </div>
 
   <h2 class="section">FAQ</h2>
-  <details><summary>Is ArcTrader free?</summary><p>Yes. There are no ads and no paid features. If it helps your trading, you can buy me a coffee.</p></details>
-  <details><summary>Do I need a MetaForge account?</summary><p>The market, deals, price history and sniper work without logging in. Inventory, My Listings, Trade Chat and the Profit Tracker use the MetaForge login you already have in Chrome.</p></details>
-  <details><summary>Is my account safe?</summary><p>ArcTrader only talks to MetaForge for you and never sends your login, inventory, trades or messages to the developer. Read the <a href="privacy-policy.html">privacy policy</a>.</p></details>
-  <details><summary>Is it official?</summary><p>No. ArcTrader is an unofficial fan tool, not made by, endorsed by or affiliated with MetaForge or Embark Studios.</p></details>
+  <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
+  <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're already logged in to, so there's nothing new to sign up for. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
+  <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
+  <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
+  <details><summary>Found a bug or have an idea?</summary><p>Hit Contact at the top or write to raidertraiders@gmail.com. Every message gets read.</p></details>
 
   <footer>
     ArcTrader is an unofficial fan tool. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners.
@@ -112,6 +118,17 @@
 </div>
 <script>
 (function () {
+  var ff = document.getElementById("firefox-btn");
+  var amo = (ff.getAttribute("data-amo-url") || "").trim();
+  if (amo) {
+    ff.href = amo;
+    document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
+  } else {
+    ff.classList.add("is-soon");
+    ff.setAttribute("aria-disabled", "true");
+    ff.title = "The Firefox version is coming soon";
+    ff.innerHTML = 'Firefox <span class="soon">Coming soon</span>';
+  }
   var btn = document.getElementById("contact-btn");
   var box = document.getElementById("contact-box");
   btn.addEventListener("click", function () {
