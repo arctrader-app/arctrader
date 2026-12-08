@@ -4,7 +4,7 @@
 // SETTING: put the GoatCounter site code here, the part before ".goatcounter.com".
 // Example: if your dashboard is https://arctrader.goatcounter.com, write "arctrader".
 // Leave it empty ("") to switch counting off completely.
-var GOATCOUNTER_CODE = "";
+var GOATCOUNTER_CODE = "arctrader";
 
 (function () {
   var code = (GOATCOUNTER_CODE || "").trim();
