@@ -69,6 +69,9 @@
   .btn-copy.is-done { background:#3ecf8e; color:#0b0b0d; }
   @media (max-width:600px) { .contact-box { left:0; right:auto; } }
   .contact-box[hidden] { display:none; }
+  /* Page text can't be selected or copied; only the e-mail address can. */
+  body { -webkit-user-select:none; user-select:none; }
+  .contact-mail, input, textarea { -webkit-user-select:text; user-select:text; }
   .contact-mail { font:600 16px/1.4 "Geist Mono",ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
   .link-copy { font:inherit; font-size:13px; color:var(--gold); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
 
@@ -337,6 +340,17 @@
     v.addEventListener("volumechange", label);
     label();
   }
+})();
+</script>
+<script>
+(function () {
+  // Block copying page text, except the e-mail address (and the Copy buttons, which write to the clipboard themselves).
+  document.addEventListener("copy", function (e) {
+    var sel = window.getSelection(), node = sel && sel.anchorNode;
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    if (el && el.closest(".contact-mail, input, textarea")) return;
+    e.preventDefault();
+  });
 })();
 </script>
 <script>
