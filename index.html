@@ -181,7 +181,7 @@
     <div class="hero-video">
       <div class="video-frame">
         <button type="button" class="sound-btn" id="sound-btn" aria-label="Turn sound on">&#128266; Sound on</button>
-        <video id="promo-video" src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
+        <video id="promo-video" src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1920" height="1080" autoplay loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
           <img src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
         </video>
       </div>
@@ -283,12 +283,36 @@
 </div>
 <script>
 (function () {
-  // Browsers only autoplay muted video. Volume is preset to 50% so sound starts at half when turned on.
-  var v = document.getElementById("promo-video"), sb = document.getElementById("sound-btn");
+  // Sound is on by default at 30%. Browsers may refuse to autoplay with sound until the visitor
+  // interacts with the page; then the video plays muted and sound switches on at the first click or key press.
+  var VOL = 0.3, v = document.getElementById("promo-video"), sb = document.getElementById("sound-btn");
   if (v && sb) {
-    v.volume = 0.5;
-    sb.addEventListener("click", function () { v.muted = false; v.volume = 0.5; v.play(); });
-    v.addEventListener("volumechange", function () { sb.hidden = !v.muted; });
+    var userOff = false;
+    function label() {
+      sb.innerHTML = v.muted ? "&#128263; Sound off" : "&#128266; Sound on";
+      sb.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+    }
+    function unlock() {
+      document.removeEventListener("pointerdown", unlock, true);
+      document.removeEventListener("keydown", unlock, true);
+      if (!userOff && v.muted) { v.muted = false; v.volume = VOL; v.play().catch(function () {}); }
+    }
+    v.volume = VOL;
+    v.muted = false;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {
+      v.muted = true; v.play().catch(function () {});
+      document.addEventListener("pointerdown", unlock, true);
+      document.addEventListener("keydown", unlock, true);
+    });
+    sb.addEventListener("click", function (e) {
+      e.stopPropagation();
+      userOff = !v.muted;
+      v.muted = userOff; v.volume = VOL;
+      if (!userOff) v.play().catch(function () {});
+    });
+    v.addEventListener("volumechange", label);
+    label();
   }
 })();
 </script>
