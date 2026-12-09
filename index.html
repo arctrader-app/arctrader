@@ -146,6 +146,8 @@
   footer > span { flex:1 1 600px; }
 
 
+  .addon-badge { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; padding:7px 14px; border-radius:999px; border:1px solid rgba(235,179,58,.35); background:rgba(235,179,58,.08); color:var(--gold2); font-size:14px; font-weight:600; }
+  .addon-badge svg { width:16px; height:16px; color:var(--gold); }
   /* Register on MetaForge: step 1 before the install buttons (own blue, so it reads as MetaForge, not ArcTrader) */
   .cta-steps { align-items:flex-end; gap:14px; }
   .step-cta { display:flex; flex-direction:column; gap:8px; }
@@ -193,9 +195,10 @@
 
   <section class="hero">
     <div class="hero-copy">
+      <div class="addon-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M10 3.5a2 2 0 0 1 4 0V5h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg>Browser add-on for Chrome &amp; Firefox</div>
       <div class="kicker" style="color:var(--gold)">ARC Raiders &times; MetaForge</div>
       <h1>Your trading desk for the <span>MetaForge Marketplace.</span></h1>
-      <p class="lead">ArcTrader puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It's free, and it works with the MetaForge account you already have.</p>
+      <p class="lead">ArcTrader is a free browser add-on that puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It works with your MetaForge account.</p>
       <div class="cta cta-steps">
         <div class="step-cta">
           <div class="step-no"><i>1</i>Free MetaForge account</div>
@@ -203,7 +206,7 @@
         </div>
         <div class="step-arrow" aria-hidden="true">&rarr;</div>
         <div class="step-cta s2">
-          <div class="step-no"><i>2</i>Add ArcTrader</div>
+          <div class="step-no"><i>2</i>Add the ArcTrader add-on</div>
           <div class="step-row">
             <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome</a>
             <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
@@ -281,7 +284,7 @@
   <section class="block">
     <h2 class="center">Up and running in a minute.</h2>
     <div class="steps">
-      <div class="step"><div class="mono">01</div><h3>Add the extension</h3><p>One click from the Chrome Web Store. Firefox is on its way.</p></div>
+      <div class="step"><div class="mono">01</div><h3>Add the browser add-on</h3><p>One click from the Chrome Web Store. Firefox is on its way.</p></div>
       <div class="step"><div class="mono">02</div><h3>Stay logged in to MetaForge</h3><p>Browsing works right away. Your account unlocks inventory, listings and chat. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-steps" data-goatcounter-title="Register on MetaForge (steps)">Register free on MetaForge</a>.</p></div>
       <div class="step"><div class="mono">03</div><h3>Trade smarter</h3><p>Click the ArcTrader icon and the whole market is on one screen.</p></div>
     </div>
