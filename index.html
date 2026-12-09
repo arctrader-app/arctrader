@@ -145,7 +145,23 @@
   footer img { width:28px; height:28px; }
   footer > span { flex:1 1 600px; }
 
+
+  /* Register on MetaForge: step 1 before the install buttons (own blue, so it reads as MetaForge, not ArcTrader) */
+  .cta-steps { align-items:flex-end; gap:14px; }
+  .step-cta { display:flex; flex-direction:column; gap:8px; }
+  .step-cta .step-no { font:600 12px/1 "Geist Mono",ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .hero .step-cta .step-no { text-align:left; }
+  .step-cta .step-no i { font-style:normal; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--blue); color:#06121b; margin-right:6px; letter-spacing:0; }
+  .step-cta.s2 .step-no i { background:var(--gold); }
+  .step-cta .step-row { display:flex; gap:12px; flex-wrap:wrap; }
+  .step-arrow { align-self:center; margin-top:24px; color:var(--dim); font-size:22px; }
+  .btn-mf { background:var(--blue); color:#06121b; box-shadow:0 0 0 6px rgba(59,167,232,.15); }
+  .btn-mf:hover { color:#06121b; box-shadow:0 0 0 6px rgba(59,167,232,.22), 0 10px 30px rgba(59,167,232,.3); }
+  .mf-hint { max-width:640px; margin:12px auto 0; font-size:13.5px; line-height:1.5; color:var(--dim); }
   @media (max-width:760px) {
+    .step-arrow { display:none; }
+    .step-cta { width:100%; align-items:center; }
+    .step-cta .step-row { justify-content:center; }
     .video-frame { transform:none; }
     .hero { padding-top:28px; gap:36px; }
     section.block { padding-top:90px; }
@@ -180,11 +196,22 @@
       <div class="kicker" style="color:var(--gold)">ARC Raiders &times; MetaForge</div>
       <h1>Your trading desk for the <span>MetaForge Marketplace.</span></h1>
       <p class="lead">ArcTrader puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It's free, and it works with the MetaForge account you already have.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome</a>
-        <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
-        <a class="btn btn-alt btn-ff" id="firefox-btn" data-amo-url="" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="ff-label">Add to Firefox</span></a>
+      <div class="cta cta-steps">
+        <div class="step-cta">
+          <div class="step-no"><i>1</i>Free MetaForge account</div>
+          <a class="btn btn-mf" href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge" data-goatcounter-title="Register on MetaForge button" title="Opens metaforge.app. Click Login, then Register. MetaForge accounts are free."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg>Register on MetaForge<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+        <div class="step-arrow" aria-hidden="true">&rarr;</div>
+        <div class="step-cta s2">
+          <div class="step-no"><i>2</i>Add ArcTrader</div>
+          <div class="step-row">
+            <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome</a>
+            <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
+            <a class="btn btn-alt btn-ff" id="firefox-btn" data-amo-url="" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="ff-label">Add to Firefox</span></a>
+          </div>
+        </div>
       </div>
+      <p class="mf-hint">Already on MetaForge? Skip step 1. On metaforge.app, sign-up is under Login &rarr; Register. ArcTrader is unofficial and not affiliated with MetaForge.</p>
       <div class="ticks"><span><b>&#9679;</b>Free</span><span><b>&#9679;</b>No ads</span><span><b>&#9679;</b>No tracking</span></div>
     </div>
     <div class="hero-video">
@@ -255,7 +282,7 @@
     <h2 class="center">Up and running in a minute.</h2>
     <div class="steps">
       <div class="step"><div class="mono">01</div><h3>Add the extension</h3><p>One click from the Chrome Web Store. Firefox is on its way.</p></div>
-      <div class="step"><div class="mono">02</div><h3>Stay logged in to MetaForge</h3><p>Browsing works right away. Your account unlocks inventory, listings and chat.</p></div>
+      <div class="step"><div class="mono">02</div><h3>Stay logged in to MetaForge</h3><p>Browsing works right away. Your account unlocks inventory, listings and chat. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-steps" data-goatcounter-title="Register on MetaForge (steps)">Register free on MetaForge</a>.</p></div>
       <div class="step"><div class="mono">03</div><h3>Trade smarter</h3><p>Click the ArcTrader icon and the whole market is on one screen.</p></div>
     </div>
   </section>
@@ -264,7 +291,7 @@
     <h2 class="center">FAQ</h2>
     <div class="faq">
       <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
-      <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're already logged in to, so there's nothing new to sign up for. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
+      <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're logged in to. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">Registering on MetaForge</a> is free (Login, then Register on their site). ArcTrader itself has no account. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
       <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
