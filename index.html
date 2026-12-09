@@ -80,7 +80,15 @@
   .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
   .ticks { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; font-size:14px; color:#8b8b94; }
   .ticks b { color:var(--green); font-weight:400; margin-right:6px; }
-  .hero-video { flex:1.35 1 520px; min-width:0; perspective:1800px; }
+  /* Big video under the centred hero copy, so the UI in the video is readable. */
+  .hero { justify-content:center; text-align:center; }
+  .hero-copy { flex:1 1 100%; display:flex; flex-direction:column; align-items:center; }
+  .hero h1 { max-width:900px; }
+  .hero .lead { margin-left:auto; margin-right:auto; max-width:640px; }
+  .hero .cta, .hero .ticks { justify-content:center; }
+  .hero-video { flex:1 1 100%; max-width:1180px; min-width:0; text-align:left; }
+  .sound-btn.nudge { animation:nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { box-shadow:0 0 0 0 rgba(235,179,58,.55); } 50% { box-shadow:0 0 0 10px rgba(235,179,58,0); } }
   .video-frame { position:relative; border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(235,179,58,.6), rgba(255,255,255,.05) 45%, rgba(59,130,246,.4)); box-shadow:0 50px 120px rgba(0,0,0,.7), 0 0 100px rgba(235,179,58,.15); transition:transform .6s ease; }
   .sound-btn { position:absolute; left:16px; top:16px; z-index:2; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(10,10,14,.72); backdrop-filter:blur(6px); color:#fff; font:600 14px/1 inherit; font-family:inherit; cursor:pointer; transition:background .2s, opacity .3s; }
   .sound-btn:hover { background:rgba(235,179,58,.9); color:#111; }
@@ -289,10 +297,12 @@
   if (v && sb) {
     var userOff = false;
     function label() {
-      sb.innerHTML = v.muted ? "&#128263; Sound off" : "&#128266; Sound on";
+      sb.innerHTML = v.muted ? (userOff ? "&#128263; Sound off" : "&#128266; Click for sound") : "&#128266; Sound on";
+      sb.classList.toggle("nudge", v.muted && !userOff);
       sb.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
     }
-    function unlock() {
+    function unlock(e) {
+      if (e && sb.contains(e.target)) return; // the button's own click handles it
       document.removeEventListener("pointerdown", unlock, true);
       document.removeEventListener("keydown", unlock, true);
       if (!userOff && v.muted) { v.muted = false; v.volume = VOL; v.play().catch(function () {}); }
@@ -308,6 +318,7 @@
     sb.addEventListener("click", function (e) {
       e.stopPropagation();
       userOff = !v.muted;
+      if (!userOff) { document.removeEventListener("pointerdown", unlock, true); document.removeEventListener("keydown", unlock, true); }
       v.muted = userOff; v.volume = VOL;
       if (!userOff) v.play().catch(function () {});
     });
