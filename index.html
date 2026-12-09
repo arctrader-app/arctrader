@@ -81,8 +81,10 @@
   .ticks { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; font-size:14px; color:#8b8b94; }
   .ticks b { color:var(--green); font-weight:400; margin-right:6px; }
   .hero-video { flex:1.35 1 520px; min-width:0; perspective:1800px; }
-  .video-frame { transform:rotateY(-9deg) rotateX(4deg); border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(235,179,58,.6), rgba(255,255,255,.05) 45%, rgba(59,130,246,.4)); box-shadow:0 50px 120px rgba(0,0,0,.7), 0 0 100px rgba(235,179,58,.15); transition:transform .6s ease; }
-  .video-frame:hover { transform:rotateY(0) rotateX(0); }
+  .video-frame { position:relative; border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(235,179,58,.6), rgba(255,255,255,.05) 45%, rgba(59,130,246,.4)); box-shadow:0 50px 120px rgba(0,0,0,.7), 0 0 100px rgba(235,179,58,.15); transition:transform .6s ease; }
+  .sound-btn { position:absolute; left:16px; top:16px; z-index:2; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(10,10,14,.72); backdrop-filter:blur(6px); color:#fff; font:600 14px/1 inherit; font-family:inherit; cursor:pointer; transition:background .2s, opacity .3s; }
+  .sound-btn:hover { background:rgba(235,179,58,.9); color:#111; }
+  .sound-btn[hidden] { display:none; }
   .video-frame video, .video-frame img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:19px; background:#000; }
 
   section.block { padding-top:130px; }
@@ -178,7 +180,8 @@
     </div>
     <div class="hero-video">
       <div class="video-frame">
-        <video src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
+        <button type="button" class="sound-btn" id="sound-btn" aria-label="Turn sound on">&#128266; Sound on</button>
+        <video id="promo-video" src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
           <img src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
         </video>
       </div>
@@ -278,6 +281,17 @@
   </footer>
 </div>
 </div>
+<script>
+(function () {
+  // Browsers only autoplay muted video. Volume is preset to 50% so sound starts at half when turned on.
+  var v = document.getElementById("promo-video"), sb = document.getElementById("sound-btn");
+  if (v && sb) {
+    v.volume = 0.5;
+    sb.addEventListener("click", function () { v.muted = false; v.volume = 0.5; v.play(); });
+    v.addEventListener("volumechange", function () { sb.hidden = !v.muted; });
+  }
+})();
+</script>
 <script>
 (function () {
   var ff = document.getElementById("firefox-btn");
