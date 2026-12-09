@@ -26,97 +26,257 @@
 }
 </script>
 <style>
-  :root { --bg:#0b0d10; --surface:#14171c; --line:#252a31; --text:#e8eaed; --muted:#9aa3ad; --accent:#f5b83d; --support:#f08a4b; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  a { color:var(--accent); }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
-  header { padding:28px 0; display:flex; align-items:center; gap:12px; }
-  header img { width:40px; height:40px; }
-  header b { font-size:20px; }
-  .hero { padding:40px 0 24px; }
-  h1 { font-size:clamp(28px,4.5vw,46px); line-height:1.15; margin:0 0 16px; }
-  .lead { font-size:19px; color:var(--muted); max-width:720px; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; margin:28px 0; }
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; }
-  .btn-main { background:var(--accent); color:#111; }
-  .btn-alt { border:1px solid var(--line); color:var(--text); }
-  .shot { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:18px; margin:40px 0; }
-  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
-  .card h2 { font-size:18px; margin:0 0 8px; }
-  .card p { margin:0; color:var(--muted); }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:16px; margin:24px 0 48px; }
-  h2.section { font-size:26px; margin:56px 0 8px; }
-  details { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:10px 0; }
-  summary { cursor:pointer; font-weight:600; }
-  button.btn { font:inherit; font-weight:600; cursor:pointer; background:none; }
-  button.btn-main { background:var(--accent); border:0; }
-  .contact-box { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:-12px 0 28px; padding:14px 18px; background:var(--surface); border:1px solid var(--line); border-radius:10px; width:fit-content; max-width:100%; }
-  .contact-box[hidden] { display:none; }
-  .contact-box .btn { padding:8px 16px; }
-  .contact-mail { font:600 17px/1.4 ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
-  footer .contact-mail { font-size:14px; }
-  .link-copy { font:inherit; font-size:13px; color:var(--accent); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
+  @font-face { font-family:"Geist"; src:url("fonts/geist-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:"Geist Mono"; src:url("fonts/geist-mono-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  :root { --bg:#07070a; --card:#0f0f12; --line:rgba(255,255,255,.1); --text:#f4f4f5; --muted:#a1a1aa; --dim:#71717a; --gold:#EBB33A; --gold2:#FFE7A3; --green:#3FC57A; --blue:#3BA7E8; --red:#ef6050; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); }
+  a:hover { color:var(--gold2); }
+  .page { min-height:100vh; overflow:hidden; background:radial-gradient(800px 600px at 85% 0%, rgba(235,179,58,.14), transparent 70%), radial-gradient(800px 700px at 0% 40%, rgba(59,130,246,.10), transparent 70%), var(--bg); }
+  .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
+  .mono { font-family:"Geist Mono",ui-monospace,Consolas,monospace; }
+  .kicker { font-family:"Geist Mono",ui-monospace,monospace; font-size:13px; letter-spacing:.22em; text-transform:uppercase; }
+
+  header.top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:22px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:750; font-size:20px; letter-spacing:-.02em; color:var(--text); text-decoration:none; }
+  .brand img { width:36px; height:36px; }
+  .brand-name b { color:var(--gold); font-weight:inherit; }
+  .top-actions { margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
+
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; border-radius:12px; font:inherit; font-size:17px; font-weight:650; text-decoration:none; cursor:pointer; border:1px solid transparent; background:none; color:var(--text); transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease; }
+  .btn:hover { transform:translateY(-2px); color:var(--text); }
+  .btn-sm { padding:9px 16px; font-size:14px; border-radius:10px; }
+  .btn-main { background:var(--gold); color:#111; }
+  .btn-main:hover { color:#111; box-shadow:0 10px 30px rgba(235,179,58,.28); }
+  .btn-alt { border-color:rgba(255,255,255,.16); }
+  .btn-alt:hover { border-color:rgba(255,255,255,.32); }
   .btn .ico { width:18px; height:18px; flex:none; }
+  .btn .logo { width:24px; height:24px; flex:none; margin-left:-4px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .btn-main .logo { background:#fff; border-radius:50%; padding:1px; }
   .btn-ff .ff-label { display:inline-flex; align-items:center; gap:8px; }
-  .btn-ff { border:1px solid var(--line); color:var(--text); }
   .btn-ff.is-soon { opacity:.6; cursor:default; }
+  .btn-ff.is-soon:hover { transform:none; }
   .btn-ff .soon { font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px; }
-  footer { border-top:1px solid var(--line); margin-top:56px; padding:28px 0 40px; color:var(--muted); font-size:14px; }
+
+  .contact-wrap { position:relative; }
+  .contact-box { position:absolute; z-index:20; top:calc(100% + 10px); right:0; width:300px; max-width:calc(100vw - 48px); display:flex; flex-direction:column; gap:12px; padding:18px; background:#15151a; border:1px solid rgba(255,255,255,.14); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.55); animation:pop .18s ease; }
+  .contact-box p { margin:0; color:var(--muted); font-size:14px; }
+  .contact-box .btn { justify-content:center; }
+  .contact-box .contact-mail { font-size:15px; padding:10px 12px; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:8px; }
+  @keyframes pop { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  .btn-copy.is-done { background:#3ecf8e; color:#0b0b0d; }
+  @media (max-width:600px) { .contact-box { left:0; right:auto; } }
+  .contact-box[hidden] { display:none; }
+  .contact-mail { font:600 16px/1.4 "Geist Mono",ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
+  .link-copy { font:inherit; font-size:13px; color:var(--gold); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
+
+  .hero { display:flex; flex-wrap:wrap; gap:48px; align-items:center; padding:56px 0 0; }
+  .hero-copy { flex:1 1 420px; min-width:0; }
+  .hero h1 { margin:18px 0 0; font-size:clamp(40px,5vw,66px); line-height:1.03; letter-spacing:-.045em; font-weight:750; }
+  .hero h1 span { color:var(--gold); }
+  .lead { margin:22px 0 0; font-size:18px; line-height:1.6; color:var(--muted); max-width:540px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .ticks { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; font-size:14px; color:#8b8b94; }
+  .ticks b { color:var(--green); font-weight:400; margin-right:6px; }
+  .hero-video { flex:1.35 1 520px; min-width:0; perspective:1800px; }
+  .video-frame { transform:rotateY(-9deg) rotateX(4deg); border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(235,179,58,.6), rgba(255,255,255,.05) 45%, rgba(59,130,246,.4)); box-shadow:0 50px 120px rgba(0,0,0,.7), 0 0 100px rgba(235,179,58,.15); transition:transform .6s ease; }
+  .video-frame:hover { transform:rotateY(0) rotateX(0); }
+  .video-frame video, .video-frame img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:19px; background:#000; }
+
+  section.block { padding-top:130px; }
+  .center { text-align:center; }
+  h2 { margin:14px 0 0; font-size:clamp(32px,4vw,50px); line-height:1.08; letter-spacing:-.04em; font-weight:720; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
+  .tab { font:inherit; font-size:15px; font-weight:600; padding:11px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:transparent; color:var(--muted); cursor:pointer; transition:background .2s ease, border-color .2s ease, color .2s ease; }
+  .tab:hover { border-color:rgba(255,255,255,.3); color:#fff; }
+  .tab[aria-selected="true"] { color:#fff; background:rgba(255,255,255,.07); border-color:var(--c); box-shadow:0 0 24px color-mix(in srgb, var(--c) 30%, transparent); }
+  .panel { margin-top:30px; border-radius:24px; border:1px solid var(--line); background:var(--card); display:flex; flex-wrap:wrap; overflow:hidden; box-shadow:0 0 90px color-mix(in srgb, var(--c) 12%, transparent); }
+  .panel[hidden] { display:none; }
+  .panel.show { animation:pin .45s ease both; }
+  @keyframes pin { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .panel-shot { flex:1.6 1 520px; min-width:0; background:#0c0c0f; }
+  .panel-shot img { display:block; width:100%; height:auto; aspect-ratio:16/10; }
+  .panel-text { flex:1 1 320px; min-width:0; padding:40px 36px; display:flex; flex-direction:column; justify-content:center; }
+  .panel-text .kicker { color:var(--c); display:flex; align-items:center; gap:10px; }
+  .panel-text .kicker i { width:9px; height:9px; border-radius:50%; background:var(--c); box-shadow:0 0 12px var(--c); }
+  .panel-text h3 { margin:14px 0 0; font-size:32px; line-height:1.1; font-weight:720; letter-spacing:-.035em; }
+  .panel-text ul { list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .panel-text li { display:flex; gap:12px; font-size:16px; line-height:1.5; color:#c4c4cc; }
+  .panel-text li:before { content:""; flex:none; margin-top:8px; width:7px; height:7px; border-radius:2px; background:var(--c); }
+  .also { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:26px; font-size:14px; color:var(--muted); }
+  .also span { padding:6px 12px; border-radius:999px; border:1px solid var(--line); }
+
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:34px; }
+  .step { padding:28px; border-radius:20px; border:1px solid var(--line); background:var(--card); transition:transform .18s ease, border-color .2s ease; }
+  .step:hover { transform:translateY(-4px); border-color:rgba(235,179,58,.45); }
+  .step .mono { color:var(--gold); font-size:15px; }
+  .step h3 { margin:14px 0 0; font-size:21px; font-weight:680; }
+  .step p { margin:8px 0 0; color:var(--muted); font-size:15.5px; line-height:1.55; }
+
+  .faq { max-width:860px; margin:30px auto 0; display:flex; flex-direction:column; gap:10px; }
+  details { border-radius:14px; border:1px solid var(--line); background:var(--card); padding:0 22px; transition:border-color .2s ease; }
+  details:hover { border-color:rgba(255,255,255,.2); }
+  summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; padding:18px 0; font-size:17px; font-weight:620; }
+  summary::-webkit-details-marker { display:none; }
+  summary:after { content:"+"; margin-left:auto; color:var(--gold); font-size:22px; line-height:1; }
+  details[open] summary:after { content:"−"; }
+  details p { margin:0 0 18px; color:var(--muted); font-size:15.5px; line-height:1.6; }
+
+  .final { margin-top:130px; border-radius:26px; padding:56px 32px; text-align:center; border:1px solid rgba(235,179,58,.3); background:radial-gradient(600px 260px at 50% 0%, rgba(235,179,58,.16), transparent 70%), var(--card); }
+  .final > img { width:64px; height:64px; }
+  .final-mail { margin:16px 0 0; font:500 14px/1.4 "Geist Mono",ui-monospace,Consolas,monospace; color:var(--muted); }
+  .final h2 { margin-top:16px; }
+  .final .cta { justify-content:center; }
+
+  footer { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:90px 0 48px; color:var(--dim); font-size:14px; line-height:1.7; }
+  footer img { width:28px; height:28px; }
+  footer > span { flex:1 1 600px; }
+
+  @media (max-width:760px) {
+    .video-frame { transform:none; }
+    .hero { padding-top:28px; gap:36px; }
+    section.block { padding-top:90px; }
+    .panel-text { padding:28px 22px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *:before, *:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .video-frame { transform:none; }
+  }
 </style>
 </head>
 <body>
+<div class="page">
 <div class="wrap">
-  <header><img src="img/icon-128.png" alt="ArcTrader logo"><b>ArcTrader</b></header>
+  <header class="top">
+    <a class="brand" href="./"><img src="img/icon-128.png" alt="" width="36" height="36"><span class="brand-name">Arc<b>Trader</b></span></a>
+    <div class="top-actions">
+      <div class="contact-wrap">
+        <button type="button" class="btn btn-alt btn-sm" id="contact-btn" aria-expanded="false" aria-controls="contact-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M3.5 6l8.5 7 8.5-7"/></svg>Contact</button>
+        <div class="contact-box" id="contact-box" role="dialog" aria-label="Contact" hidden>
+          <p>Questions, bugs or ideas? Write to us:</p>
+          <code class="contact-mail">raidertraiders@gmail.com</code>
+          <button type="button" class="btn btn-main btn-sm btn-copy" data-copy="raidertraiders@gmail.com" data-done="Address copied &#10003;">Copy address</button>
+        </div>
+      </div>
+      <a class="btn btn-alt btn-sm" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
+    </div>
+  </header>
 
   <section class="hero">
-    <h1>The ARC Raiders trading tool for MetaForge</h1>
-    <p class="lead">ArcTrader puts the whole MetaForge market on one screen. Spot cheap listings before anyone else does, check what an item really sells for, and handle your own trades without jumping between tabs. It's free, and it works with the MetaForge account you already have.</p>
-    <div class="cta">
-      <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg>Add to Chrome, it's free</a>
-      <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
-      <a class="btn btn-ff" id="firefox-btn" data-amo-url="" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"/></svg><span class="ff-label">Add to Firefox</span></a>
-      <a class="btn btn-alt" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
-      <button type="button" class="btn btn-alt" id="contact-btn" aria-expanded="false" aria-controls="contact-box">&#9993; Contact</button>
+    <div class="hero-copy">
+      <div class="kicker" style="color:var(--gold)">ARC Raiders &times; MetaForge</div>
+      <h1>Your trading desk for the <span>MetaForge Marketplace.</span></h1>
+      <p class="lead">ArcTrader puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It's free, and it works with the MetaForge account you already have.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome</a>
+        <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
+        <a class="btn btn-alt btn-ff" id="firefox-btn" data-amo-url="" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="ff-label">Add to Firefox</span></a>
+      </div>
+      <div class="ticks"><span><b>&#9679;</b>Free</span><span><b>&#9679;</b>No ads</span><span><b>&#9679;</b>No tracking</span></div>
     </div>
-    <div class="contact-box" id="contact-box" hidden>
-      <span>Questions, bugs or ideas? Write to</span>
-      <code class="contact-mail">raidertraiders@gmail.com</code>
-      <button type="button" class="btn btn-main btn-copy" data-copy="raidertraiders@gmail.com">Copy</button>
+    <div class="hero-video">
+      <div class="video-frame">
+        <video src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1280" height="720" autoplay muted loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
+          <img src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
+        </video>
+      </div>
     </div>
-    <img class="shot" src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
   </section>
 
-  <div class="grid">
-    <div class="card"><h2>Live market prices</h2><p>Every MetaForge listing in one fast table, each one compared with what the item usually goes for over the last day and the last five days.</p></div>
-    <div class="card"><h2>Best deals and vendor flips</h2><p>Cheap offers sorted by how much you save, plus items people list for less than the in-game vendor pays.</p></div>
-    <div class="card"><h2>Price history</h2><p>Charts from one day to three months for every item, so you can tell a real bargain from a normal price. You also see what time of day most listings go up.</p></div>
-    <div class="card"><h2>Sniper alerts</h2><p>Pick the items you're hunting for. When a cheap one shows up, you hear a sound and get a pop-up right away.</p></div>
-    <div class="card"><h2>Your trades in one place</h2><p>Sell from your inventory in a click, keep an eye on your listings, chat with other traders and track your profit. Just stay logged in to MetaForge as usual.</p></div>
-    <div class="card"><h2>Keeps up with the game</h2><p>New items from each season show up on their own, so you don't have to wait for an update.</p></div>
-  </div>
+  <section class="block" id="features">
+    <div class="center">
+      <div class="kicker" style="color:var(--blue)">Take the tour</div>
+      <h2>Pick a feature.</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Features">
+      <button class="tab" role="tab" id="t-live" aria-controls="p-live" aria-selected="true" style="--c:#EBB33A">Live market</button>
+      <button class="tab" role="tab" id="t-deals" aria-controls="p-deals" aria-selected="false" style="--c:#3FC57A">Deals &amp; flags</button>
+      <button class="tab" role="tab" id="t-sniper" aria-controls="p-sniper" aria-selected="false" style="--c:#ef6050">Sniper</button>
+      <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" style="--c:#3BA7E8">Trade chat</button>
+      <button class="tab" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false" style="--c:#3BA7E8">Inventory</button>
+      <button class="tab" role="tab" id="t-stb" aria-controls="p-stb" aria-selected="false" style="--c:#3FC57A">Sell to buyers</button>
+      <button class="tab" role="tab" id="t-trends" aria-controls="p-trends" aria-selected="false" style="--c:#EBB33A">Price trends</button>
+    </div>
 
-  <h2 class="section">Screenshots</h2>
-  <div class="gallery">
-    <img class="shot" src="img/2-best-deals.jpg" alt="Best Deals: underpriced ARC Raiders listings" loading="lazy" width="1280" height="800">
-    <img class="shot" src="img/3-price-trends.jpg" alt="ARC Raiders item price history chart" loading="lazy" width="1280" height="800">
-    <img class="shot" src="img/4-vendor-flips.jpg" alt="Vendor flips: items cheaper than the in-game vendor price" loading="lazy" width="1280" height="800">
-    <img class="shot" src="img/5-sniper.jpg" alt="Sniper alerts for cheap ARC Raiders listings" loading="lazy" width="1280" height="800">
-  </div>
+    <div class="panel" role="tabpanel" id="p-live" aria-labelledby="t-live" style="--c:#EBB33A">
+      <div class="panel-shot"><img src="img/features/live.jpg" alt="Live Market: every MetaForge listing with its median price and deal rating" width="1600" height="1000"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Live market</div><h3>Every MetaForge listing, live.</h3>
+        <ul><li>One fast table that refreshes on its own every few seconds.</li><li>Each price next to what the item sold for over the last day and the last five days.</li><li>A green dot shows who is online to trade right now.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-deals" aria-labelledby="t-deals" style="--c:#3FC57A">
+      <div class="panel-shot"><img src="img/features/deals.jpg" alt="Best Deals ranked under the median, with an unrealistic price flagged" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Deals &amp; flags</div><h3>Real deals. Fake prices flagged.</h3>
+        <ul><li>Cheap offers ranked by how much you save.</li><li>Unrealistic prices are flagged and left out of medians and deals.</li><li>Vendor flips: items listed for less than the in-game vendor pays.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-sniper" aria-labelledby="t-sniper" style="--c:#ef6050">
+      <div class="panel-shot"><img src="img/features/sniper.jpg" alt="Sniper alert: a watched item found well under the market price" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Sniper alerts</div><h3>It watches. You get the ping.</h3>
+        <ul><li>Pick the items you're hunting for.</li><li>A sound and a pop-up the moment a cheap one is listed.</li><li>Open the trade straight from the alert.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-chat" aria-labelledby="t-chat" style="--c:#3BA7E8">
+      <div class="panel-shot"><img src="img/features/chat.jpg" alt="Trade Chat: both traders locked in and the Embark ID shown" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Trade chat</div><h3>Deal it out next to the market.</h3>
+        <ul><li>Your MetaForge messages, live, with sound alerts.</li><li>See when you and the other trader have locked in.</li><li>Their Embark ID shows up once both sides lock in.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-inv" aria-labelledby="t-inv" style="--c:#3BA7E8">
+      <div class="panel-shot"><img src="img/features/inventory.jpg" alt="Inventory with quest items marked and the sell or recycle calculator" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Inventory</div><h3>Your stash, sorted out.</h3>
+        <ul><li>Quest items are marked, so you keep what you still need.</li><li>Sell it or recycle it? Market and vendor value of every part, side by side.</li><li>List an item on MetaForge in a click.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-stb" aria-labelledby="t-stb" style="--c:#3FC57A">
+      <div class="panel-shot"><img src="img/features/stb.jpg" alt="Sell to Buyers: buy requests paying more than the median for items you own" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Sell to buyers</div><h3>Buyers paying more than the market.</h3>
+        <ul><li>Buy requests for items you already own.</li><li>Best extra profit first.</li><li>Updates with every market refresh.</li></ul></div>
+    </div>
+    <div class="panel" role="tabpanel" id="p-trends" aria-labelledby="t-trends" style="--c:#EBB33A">
+      <div class="panel-shot"><img src="img/features/trends.jpg" alt="Price history chart with sell and buy prices" width="1600" height="1000" loading="lazy"></div>
+      <div class="panel-text"><div class="kicker"><i></i>Price trends</div><h3>Know when to buy.</h3>
+        <ul><li>Charts from one day to three months for every item.</li><li>Sell and buy prices on one chart.</li><li>See what time of day most listings go up.</li></ul></div>
+    </div>
 
-  <h2 class="section">FAQ</h2>
-  <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
-  <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're already logged in to, so there's nothing new to sign up for. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
-  <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
-  <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
-  <details><summary>Found a bug or have an idea?</summary><p>Hit Contact at the top or write to raidertraiders@gmail.com. Every message gets read.</p></details>
+    <div class="also"><span>Profit tracker</span><span>My listings</span><span>Trade calculators</span><span>Dark &amp; light theme</span><span>New items show up on their own</span></div>
+  </section>
+
+  <section class="block">
+    <h2 class="center">Up and running in a minute.</h2>
+    <div class="steps">
+      <div class="step"><div class="mono">01</div><h3>Add the extension</h3><p>One click from the Chrome Web Store. Firefox is on its way.</p></div>
+      <div class="step"><div class="mono">02</div><h3>Stay logged in to MetaForge</h3><p>Browsing works right away. Your account unlocks inventory, listings and chat.</p></div>
+      <div class="step"><div class="mono">03</div><h3>Trade smarter</h3><p>Click the ArcTrader icon and the whole market is on one screen.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2 class="center">FAQ</h2>
+    <div class="faq">
+      <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
+      <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're already logged in to, so there's nothing new to sign up for. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
+      <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
+      <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
+      <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <img src="img/icon-128.png" alt="" width="64" height="64">
+    <h2>Ready for your next trade?</h2>
+    <div class="cta">
+      <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome-bottom" data-goatcounter-title="Add to Chrome (bottom)"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome, it's free</a>
+      <a class="btn btn-alt" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
+      <button type="button" class="btn btn-alt btn-copy" data-copy="raidertraiders@gmail.com" data-done="Address copied &#10003;" title="Copies raidertraiders@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M3.5 6l8.5 7 8.5-7"/></svg>Contact: copy e-mail</button>
+    </div>
+    <p class="final-mail">raidertraiders@gmail.com</p>
+  </section>
 
   <footer>
-    ArcTrader is an unofficial fan tool. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners.
+    <img src="img/icon-128.png" alt="" width="28" height="28">
+    <span>ArcTrader is an unofficial fan tool. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners.
     &middot; <a href="privacy-policy.html">Privacy policy</a>
-    &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy btn-copy" data-copy="raidertraiders@gmail.com">Copy</button>
+    &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy btn-copy" data-copy="raidertraiders@gmail.com">Copy</button></span>
   </footer>
+</div>
 </div>
 <script>
 (function () {
@@ -134,17 +294,19 @@
   }
   var btn = document.getElementById("contact-btn");
   var box = document.getElementById("contact-box");
-  btn.addEventListener("click", function () {
-    box.hidden = !box.hidden;
-    btn.setAttribute("aria-expanded", String(!box.hidden));
-  });
+  function setOpen(open) { box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(box.hidden); });
+  document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) { setOpen(false); btn.focus(); } });
   document.querySelectorAll(".btn-copy").forEach(function (b) {
     b.addEventListener("click", function () {
       var text = b.getAttribute("data-copy");
       var done = function () {
-        var old = b.textContent;
-        b.textContent = "Copied!";
-        setTimeout(function () { b.textContent = old; }, 1500);
+        if (b._t) return;
+        var old = b.innerHTML;
+        b.textContent = b.getAttribute("data-done") || "Copied!";
+        b.classList.add("is-done");
+        b._t = setTimeout(function () { b.innerHTML = old; b.classList.remove("is-done"); b._t = null; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
@@ -157,6 +319,29 @@
       }
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      p.hidden = !on;
+      if (on) { p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  select(tabs[0]);
 })();
 </script>
 <script src="analytics.js" defer></script>
