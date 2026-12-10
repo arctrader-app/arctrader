@@ -221,6 +221,12 @@
   .qr img { width:104px; height:104px; border-radius:10px; background:#fff; }
   .qr p { margin:0; font-size:14.5px; color:var(--muted); max-width:170px; }
   .qr p b { color:var(--text); display:block; font-size:16px; }
+  @media (max-width:760px) {
+    .and-card { gap:22px; padding:26px 16px; margin-top:24px; }
+    .and-feats { display:none; }
+    .and-stage .phone { width:220px; }
+    .and-dots { margin-top:12px; }
+  }
   @media (max-width:420px) { .btn-and { padding:13px 18px; font-size:16px; } }
   @media (max-width:980px) { .and-card { grid-template-columns:1fr; justify-items:center; text-align:center; padding:36px 22px; } .and-feats li { align-items:center; } .and-get { align-items:center; } .qr { display:none; } }
 </style>
