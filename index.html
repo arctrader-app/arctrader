@@ -194,29 +194,35 @@
   .btn-and .logo { background:#fff; border-radius:50%; padding:1px; }
   .btn-and.is-soon { opacity:.75; cursor:default; }
   .btn-and.is-soon:hover { transform:none; box-shadow:none; }
-  .btn-and .soon { font-size:12px; font-weight:600; border:1px solid rgba(4,21,11,.35); border-radius:999px; padding:0 8px; margin-left:4px; }
+  .btn-and .and-label { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+  .btn-and .soon { white-space:nowrap; font-size:12px; font-weight:600; border:1px solid rgba(4,21,11,.35); border-radius:999px; padding:0 8px; }
+  .qr[hidden] { display:none; }
   .ios-note { margin-top:16px; font-size:13.5px; color:var(--dim); }
   .ios-note a { color:var(--muted); }
   .and-steps { list-style:none; counter-reset:s; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
   .and-steps li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; color:#c4c4cc; font-size:16px; }
   .and-steps li:before { content:counter(s); flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:rgba(61,220,132,.14); color:#3DDC84; font:600 13px/1 "Geist Mono",monospace; margin-top:1px; }
 
-  .and-band { position:relative; margin-top:0; padding:56px 40px 0; border-radius:28px; overflow:hidden; border:1px solid rgba(61,220,132,.25); background:linear-gradient(180deg, rgba(61,220,132,.10), transparent 60%), var(--card); text-align:center; }
-  .and-flow { display:inline-flex; align-items:center; gap:14px; color:var(--muted); font-size:14px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
-  .and-flow svg { width:30px; height:30px; color:#3DDC84; }
-  .and-flow .dash { width:60px; height:1px; background:repeating-linear-gradient(90deg, #3DDC84 0 6px, transparent 6px 12px); }
-  .and-band h2 { margin-top:18px; }
-  .and-band .lead { margin:16px auto 0; max-width:620px; }
-  .and-band .cta { justify-content:center; }
-  .and-row { display:flex; justify-content:center; gap:22px; margin-top:44px; margin-bottom:-120px; }
-  .and-row figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
-  .and-row figcaption { font:600 13px/1 "Geist Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:#3DDC84; order:-1; }
-  .and-row .phone { width:220px; }
-  .and-row figure:nth-child(2), .and-row figure:nth-child(3) { transform:translateY(-24px); }
-  .and-band:after { content:""; position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(transparent, var(--card)); pointer-events:none; }
-  .and-band .ios-note { position:relative; z-index:2; margin:0; padding:0 0 26px; }
-  @media (max-width:980px) { .and-row figure:nth-child(4), .and-row figure:nth-child(1) { display:none; } }
-  @media (max-width:560px) { .and-band { padding:40px 18px 0; } .and-row .phone { width:160px; } .and-row { gap:12px; } }
+  .and-card { margin-top:34px; display:grid; grid-template-columns:1fr auto 1fr; gap:40px; align-items:center; padding:48px 40px; border-radius:28px; border:1px solid rgba(61,220,132,.28); background:radial-gradient(500px 340px at 50% 40%, rgba(61,220,132,.16), transparent 70%), var(--card); }
+  .and-feats { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:22px; }
+  .and-feats li { display:flex; flex-direction:column; gap:4px; }
+  .and-feats b { font-size:19px; font-weight:680; }
+  .and-feats span { color:var(--muted); font-size:15.5px; line-height:1.5; }
+  .and-feats li:before { content:""; width:26px; height:3px; border-radius:2px; background:#3DDC84; margin-bottom:6px; }
+  .and-stage { position:relative; }
+  .and-stage .phone { width:280px; }
+  .and-stage .phone img { position:absolute; inset:9px; width:calc(100% - 18px); height:calc(100% - 18px); opacity:0; transition:opacity .8s ease; }
+  .and-stage .phone img.on { opacity:1; }
+  .and-dots { display:flex; gap:8px; justify-content:center; margin-top:18px; }
+  .and-dots button { font:inherit; font-size:13px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; }
+  .and-dots button.on { color:#04150b; background:#3DDC84; border-color:#3DDC84; }
+  .and-get { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+  .qr { display:flex; align-items:center; gap:16px; padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03); }
+  .qr img { width:104px; height:104px; border-radius:10px; background:#fff; }
+  .qr p { margin:0; font-size:14.5px; color:var(--muted); max-width:170px; }
+  .qr p b { color:var(--text); display:block; font-size:16px; }
+  @media (max-width:420px) { .btn-and { padding:13px 18px; font-size:16px; } }
+  @media (max-width:980px) { .and-card { grid-template-columns:1fr; justify-items:center; text-align:center; padding:36px 22px; } .and-feats li { align-items:center; } .and-get { align-items:center; } .qr { display:none; } }
 </style>
 </head>
 <body>
@@ -274,20 +280,33 @@
 
   
   <section class="block" id="android">
-    <div class="and-band">
-      <div class="and-flow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.6 2.1L16 16H8l-1.7 1.7a2.6 2.6 0 0 1-4.6-2.1l.9-4.6A5 5 0 0 1 7.5 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7.5 10v3M6 11.5h3"/><circle cx="15.5" cy="10.6" r="1" fill="currentColor"/><circle cx="17.4" cy="12.6" r="1" fill="currentColor"/></svg><span>Console</span><i class="dash"></i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Android</span></div>
-      <h2>Raid on the console. Trade on the phone.</h2>
-      <p class="lead">ArcTrader <span id="and-now">now has</span> a phone version for Android. The whole market, your stash and trade chat, one thumb away from the controller.</p>
-      <div class="cta"><!-- Android: paste the addons.mozilla.org link into data-android-url once the Android version (1.0.8) is approved. Empty = "Coming soon". -->
-      <a class="btn btn-and" id="android-btn" data-android-url="" data-goatcounter-click="add-to-firefox-android" data-goatcounter-title="Get it for Android button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="and-label">Get it on Firefox for Android</span></a></div>
-      <div class="and-row" aria-hidden="true">
-        <figure><figcaption>Market</figcaption><div class="phone"><img src="img/phone/market.jpg" alt="" loading="lazy"></div></figure>
-        <figure><figcaption>Deals</figcaption><div class="phone"><img src="img/phone/deals.jpg" alt="" loading="lazy"></div></figure>
-        <figure><figcaption>Stash</figcaption><div class="phone"><img src="img/phone/stash.jpg" alt="" loading="lazy"></div></figure>
-        <figure><figcaption>Chat</figcaption><div class="phone"><img src="img/phone/chat.jpg" alt="" loading="lazy"></div></figure>
+    <div class="center">
+      <div class="kicker" style="color:#3DDC84"><span id="and-kicker">New</span> &middot; Android</div>
+      <h2>Your market, in your pocket.</h2>
+      <p class="lead" style="margin:18px auto 0;max-width:620px">Playing on a console? Keep ArcTrader on your Android phone next to the controller.</p>
+    </div>
+    <div class="and-card">
+      <ul class="and-feats">
+        <li><b>Live market</b><span>Every listing as an easy list, with good and bad buys marked.</span></li>
+        <li><b>Your stash</b><span>Quest items and recycle values, in the game's own grid.</span></li>
+        <li><b>Trade chat</b><span>Answer buyers and lock in the trade between raids.</span></li>
+      </ul>
+      <div class="and-stage">
+        <div class="phone" id="and-phone">
+          <img class="on" src="img/phone/market.jpg" alt="ArcTrader on Android: live market">
+          <img src="img/phone/deals.jpg" alt="ArcTrader on Android: best deals" loading="lazy">
+          <img src="img/phone/stash.jpg" alt="ArcTrader on Android: stash" loading="lazy">
+          <img src="img/phone/chat.jpg" alt="ArcTrader on Android: trade chat" loading="lazy">
+        </div>
+        <div class="and-dots" id="and-dots"><button class="on">Market</button><button>Deals</button><button>Stash</button><button>Chat</button></div>
+      </div>
+      <div class="and-get">
+        <!-- Android: paste the addons.mozilla.org link into data-android-url once the Android version (1.0.8) is approved. Empty = "Coming soon". -->
+        <a class="btn btn-and" id="android-btn" data-android-url="" data-goatcounter-click="add-to-firefox-android" data-goatcounter-title="Get it for Android button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="and-label">Get it on Firefox for Android</span></a>
+        <div class="qr" id="and-qr"><img src="img/phone/qr.svg" alt="QR code to this page"><p><b>On your computer?</b>Scan this with your Android phone.</p></div>
+        <p class="ios-note">On iPhone? It also runs in the Orion browser (beta).</p>
       </div>
     </div>
-    <div style="text-align:center"><p class="ios-note">On iPhone? It also runs in the Orion browser (beta).</p></div>
   </section>
 
   <section class="block" id="features">
@@ -513,6 +532,15 @@
 
 <script>
 (function () {
+  var imgs = [].slice.call(document.querySelectorAll("#and-phone img")), dots = [].slice.call(document.querySelectorAll("#and-dots button")), i = 0, t;
+  function show(n) { i = n; imgs.forEach(function (im, k) { im.classList.toggle("on", k === n); }); dots.forEach(function (d, k) { d.classList.toggle("on", k === n); }); }
+  function auto() { clearInterval(t); t = setInterval(function () { show((i + 1) % imgs.length); }, 3200); }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); auto(); }); });
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) auto();
+})();
+</script>
+<script>
+(function () {
   // Android: live once data-android-url holds the addons.mozilla.org link.
   var a = document.getElementById("android-btn");
   var url = (a.getAttribute("data-android-url") || "").trim();
@@ -525,8 +553,9 @@
     a.title = "The Android version is coming soon";
     a.querySelector(".and-label").innerHTML = 'Firefox for Android <span class="soon">Coming soon</span>';
     document.querySelector(".and-chip-text").textContent = "Coming soon: Android phones";
-    document.getElementById("and-now").textContent = "is getting";
+    document.getElementById("and-kicker").textContent = "Coming soon";
     document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
+    document.getElementById("and-qr").hidden = true;
   }
 })();
 </script>
