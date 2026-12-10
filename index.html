@@ -412,7 +412,8 @@
 <script>
 (function () {
   // Sound is on by default at 30%. Browsers may refuse to autoplay with sound until the visitor
-  // interacts with the page; then the video plays muted and sound switches on at the first click or key press.
+  // interacts with the page; then the video plays muted and sound switches on only when the visitor clicks
+  // the video itself or the sound button (not on clicks anywhere else on the page).
   var VOL = 0.3, v = document.getElementById("promo-video"), sb = document.getElementById("sound-btn");
   if (v && sb) {
     var userOff = false, lastToggle = 0;
@@ -421,11 +422,9 @@
       sb.classList.toggle("nudge", v.muted && !userOff);
       sb.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
     }
-    function unlock(e) {
-      if (e && sb.contains(e.target)) return; // the button's own click handles it
-      if (e && e.target === v) lastToggle = Date.now(); // a click on the video turns sound on, not pause
-      document.removeEventListener("pointerdown", unlock, true);
-      document.removeEventListener("keydown", unlock, true);
+    function unlock() {
+      lastToggle = Date.now(); // a click on the video turns sound on, not pause
+      v.removeEventListener("pointerdown", unlock);
       if (!userOff && v.muted) { v.muted = false; v.volume = VOL; v.play().catch(function () {}); }
     }
     v.volume = VOL;
@@ -433,8 +432,7 @@
     var pr = v.play();
     if (pr && pr.catch) pr.catch(function () {
       v.muted = true; v.play().catch(function () {});
-      document.addEventListener("pointerdown", unlock, true);
-      document.addEventListener("keydown", unlock, true);
+      v.addEventListener("pointerdown", unlock);
     });
     // Keep presses on the sound button away from the video, so the player never reads them as play/pause.
     ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "dblclick"].forEach(function (t) {
@@ -445,7 +443,7 @@
       e.stopPropagation();
       lastToggle = Date.now();
       userOff = !v.muted;
-      if (!userOff) { document.removeEventListener("pointerdown", unlock, true); document.removeEventListener("keydown", unlock, true); }
+      if (!userOff) v.removeEventListener("pointerdown", unlock);
       v.muted = userOff; v.volume = VOL;
       if (v.paused) v.play().catch(function () {});
     });
