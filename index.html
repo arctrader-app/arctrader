@@ -181,6 +181,42 @@
     *, *:before, *:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
     .video-frame { transform:none; }
   }
+  /* ---- Android phone section ---- */
+  .phone { position:relative; width:250px; aspect-ratio:390/844; flex:none; border-radius:38px; padding:9px; background:linear-gradient(150deg,#34343c,#131317 40%,#0b0b0e); box-shadow:0 0 0 1px rgba(255,255,255,.08) inset, 0 40px 90px rgba(0,0,0,.65); }
+  .phone:after { content:""; position:absolute; top:17px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#050507; box-shadow:0 0 0 1.5px #1e1e24; }
+  .phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:30px; background:#09090b; }
+  .and-chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; border:1px solid rgba(61,220,132,.4); background:rgba(61,220,132,.08); color:#9ff0c4; font-size:14px; font-weight:600; text-decoration:none; }
+  .and-chip:hover { color:#c9f7dd; border-color:rgba(61,220,132,.7); }
+  .and-chip svg { width:17px; height:17px; color:#3DDC84; }
+  .soon-chip { font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
+  .btn-and { background:#3DDC84; color:#04150b; }
+  .btn-and:hover { color:#04150b; box-shadow:0 10px 30px rgba(61,220,132,.3); }
+  .btn-and .logo { background:#fff; border-radius:50%; padding:1px; }
+  .btn-and.is-soon { opacity:.75; cursor:default; }
+  .btn-and.is-soon:hover { transform:none; box-shadow:none; }
+  .btn-and .soon { font-size:12px; font-weight:600; border:1px solid rgba(4,21,11,.35); border-radius:999px; padding:0 8px; margin-left:4px; }
+  .ios-note { margin-top:16px; font-size:13.5px; color:var(--dim); }
+  .ios-note a { color:var(--muted); }
+  .and-steps { list-style:none; counter-reset:s; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .and-steps li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; color:#c4c4cc; font-size:16px; }
+  .and-steps li:before { content:counter(s); flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:rgba(61,220,132,.14); color:#3DDC84; font:600 13px/1 "Geist Mono",monospace; margin-top:1px; }
+
+  .and-band { position:relative; margin-top:0; padding:56px 40px 0; border-radius:28px; overflow:hidden; border:1px solid rgba(61,220,132,.25); background:linear-gradient(180deg, rgba(61,220,132,.10), transparent 60%), var(--card); text-align:center; }
+  .and-flow { display:inline-flex; align-items:center; gap:14px; color:var(--muted); font-size:14px; font-family:"Geist Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .and-flow svg { width:30px; height:30px; color:#3DDC84; }
+  .and-flow .dash { width:60px; height:1px; background:repeating-linear-gradient(90deg, #3DDC84 0 6px, transparent 6px 12px); }
+  .and-band h2 { margin-top:18px; }
+  .and-band .lead { margin:16px auto 0; max-width:620px; }
+  .and-band .cta { justify-content:center; }
+  .and-row { display:flex; justify-content:center; gap:22px; margin-top:44px; margin-bottom:-120px; }
+  .and-row figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .and-row figcaption { font:600 13px/1 "Geist Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:#3DDC84; order:-1; }
+  .and-row .phone { width:220px; }
+  .and-row figure:nth-child(2), .and-row figure:nth-child(3) { transform:translateY(-24px); }
+  .and-band:after { content:""; position:absolute; left:0; right:0; bottom:0; height:140px; background:linear-gradient(transparent, var(--card)); pointer-events:none; }
+  .and-band .ios-note { position:relative; z-index:2; margin:0; padding:0 0 26px; }
+  @media (max-width:980px) { .and-row figure:nth-child(4), .and-row figure:nth-child(1) { display:none; } }
+  @media (max-width:560px) { .and-band { padding:40px 18px 0; } .and-row .phone { width:160px; } .and-row { gap:12px; } }
 </style>
 </head>
 <body>
@@ -204,7 +240,8 @@
   <section class="hero">
     <div class="hero-copy">
       <div class="addon-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M10 3.5a2 2 0 0 1 4 0V5h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg>Browser add-on for Chrome &amp; Firefox</div>
-      <div class="kicker" style="color:var(--gold)">ARC Raiders &times; MetaForge</div>
+      <a class="and-chip" href="#android" data-goatcounter-click="android-hero-chip" data-goatcounter-title="Android chip in hero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="and-chip-text">New: now on Android phones</span></a>
+      <div class="kicker" style="color:var(--gold);margin-top:14px">ARC Raiders &times; MetaForge</div>
       <h1>Your trading desk for the <span>MetaForge Marketplace.</span></h1>
       <p class="lead">ArcTrader is a free browser add-on that puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It works with your MetaForge account.</p>
       <div class="cta cta-steps">
@@ -233,6 +270,24 @@
         </video>
       </div>
     </div>
+  </section>
+
+  
+  <section class="block" id="android">
+    <div class="and-band">
+      <div class="and-flow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7.5 7h9a5 5 0 0 1 4.9 4l.9 4.6a2.6 2.6 0 0 1-4.6 2.1L16 16H8l-1.7 1.7a2.6 2.6 0 0 1-4.6-2.1l.9-4.6A5 5 0 0 1 7.5 7z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7.5 10v3M6 11.5h3"/><circle cx="15.5" cy="10.6" r="1" fill="currentColor"/><circle cx="17.4" cy="12.6" r="1" fill="currentColor"/></svg><span>Console</span><i class="dash"></i><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span>Android</span></div>
+      <h2>Raid on the console. Trade on the phone.</h2>
+      <p class="lead">ArcTrader <span id="and-now">now has</span> a phone version for Android. The whole market, your stash and trade chat, one thumb away from the controller.</p>
+      <div class="cta"><!-- Android: paste the addons.mozilla.org link into data-android-url once the Android version (1.0.8) is approved. Empty = "Coming soon". -->
+      <a class="btn btn-and" id="android-btn" data-android-url="" data-goatcounter-click="add-to-firefox-android" data-goatcounter-title="Get it for Android button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="and-label">Get it on Firefox for Android</span></a></div>
+      <div class="and-row" aria-hidden="true">
+        <figure><figcaption>Market</figcaption><div class="phone"><img src="img/phone/market.jpg" alt="" loading="lazy"></div></figure>
+        <figure><figcaption>Deals</figcaption><div class="phone"><img src="img/phone/deals.jpg" alt="" loading="lazy"></div></figure>
+        <figure><figcaption>Stash</figcaption><div class="phone"><img src="img/phone/stash.jpg" alt="" loading="lazy"></div></figure>
+        <figure><figcaption>Chat</figcaption><div class="phone"><img src="img/phone/chat.jpg" alt="" loading="lazy"></div></figure>
+      </div>
+    </div>
+    <div style="text-align:center"><p class="ios-note">On iPhone? It also runs in the Orion browser (beta).</p></div>
   </section>
 
   <section class="block" id="features">
@@ -304,6 +359,7 @@
       <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
       <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're logged in to. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">Registering on MetaForge</a> is free (Login, then Register on their site). ArcTrader itself has no account. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
       <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
+      <details><summary>Does it work on my phone?</summary><p id="android-faq">On Android, <span id="and-faq-yes">yes</span>: install Firefox from Google Play, then add ArcTrader from Firefox Add-ons. It has its own phone layout with a bottom menu. On iPhone, extensions don't run in Safari, Chrome or Firefox, but ArcTrader works in the Orion browser (beta).</p></details>
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
     </div>
@@ -452,6 +508,26 @@
     });
   });
   select(tabs[0]);
+})();
+</script>
+
+<script>
+(function () {
+  // Android: live once data-android-url holds the addons.mozilla.org link.
+  var a = document.getElementById("android-btn");
+  var url = (a.getAttribute("data-android-url") || "").trim();
+  if (url) {
+    a.href = url;
+  } else {
+    a.classList.add("is-soon");
+    a.setAttribute("aria-disabled", "true");
+    a.setAttribute("data-goatcounter-click", "android-coming-soon");
+    a.title = "The Android version is coming soon";
+    a.querySelector(".and-label").innerHTML = 'Firefox for Android <span class="soon">Coming soon</span>';
+    document.querySelector(".and-chip-text").textContent = "Coming soon: Android phones";
+    document.getElementById("and-now").textContent = "is getting";
+    document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
+  }
 })();
 </script>
 <script src="analytics.js" defer></script>
