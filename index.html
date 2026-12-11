@@ -31,434 +31,585 @@
 }
 </script>
 <style>
-  @font-face { font-family:"Geist"; src:url("fonts/geist-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
-  @font-face { font-family:"Geist Mono"; src:url("fonts/geist-mono-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
-  :root { --bg:#07070a; --card:#0f0f12; --line:rgba(255,255,255,.1); --text:#f4f4f5; --muted:#a1a1aa; --dim:#71717a; --gold:#EBB33A; --gold2:#FFE7A3; --green:#3FC57A; --blue:#3BA7E8; --red:#ef6050; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Geist",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
-  a { color:var(--gold); }
-  a:hover { color:var(--gold2); }
-  .page { min-height:100vh; overflow:hidden; background:radial-gradient(800px 600px at 85% 0%, rgba(235,179,58,.14), transparent 70%), radial-gradient(800px 700px at 0% 40%, rgba(59,130,246,.10), transparent 70%), var(--bg); }
-  .wrap { max-width:1240px; margin:0 auto; padding:0 24px; }
-  .mono { font-family:"Geist Mono",ui-monospace,Consolas,monospace; }
-  .kicker { font-family:"Geist Mono",ui-monospace,monospace; font-size:13px; letter-spacing:.22em; text-transform:uppercase; }
 
-  header.top { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:22px 0; }
-  .brand { display:flex; align-items:center; gap:12px; font-weight:750; font-size:20px; letter-spacing:-.02em; color:var(--text); text-decoration:none; }
-  .brand img { width:36px; height:36px; }
-  .brand-name b { color:var(--gold); font-weight:inherit; }
-  .top-actions { margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
+@font-face { font-family:"Geist"; src:url("fonts/geist-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+@font-face { font-family:"Geist Mono"; src:url("fonts/geist-mono-latin.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+:root { --bg:#09090b; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.08); --text:#f5f5f7; --muted:#8e8e95; --dim:#5f5f66;
+  --gold:#EBB33A; --green:#3FC57A; --red:#ef6050; --blue:#3BA7E8; --violet:#a78bfa; --cyan:#22d3ee; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.5 "Geist",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:clip; letter-spacing:-.01em; }
+a { color:var(--blue); text-decoration:none; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+h2 { margin:0; font-size:clamp(38px,5.4vw,72px); line-height:1.02; letter-spacing:-.045em; font-weight:700; }
+.sub { font-size:clamp(18px,1.6vw,22px); line-height:1.45; color:var(--muted); font-weight:500; }
+.mesh { position:fixed; inset:0; z-index:-1; background:
+  radial-gradient(600px 400px at 15% 10%, rgba(167,139,250,.12), transparent 70%),
+  radial-gradient(700px 500px at 85% 20%, rgba(235,179,58,.10), transparent 70%),
+  radial-gradient(800px 600px at 50% 100%, rgba(59,167,232,.08), transparent 70%), var(--bg); }
 
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 24px; border-radius:12px; font:inherit; font-size:17px; font-weight:650; text-decoration:none; cursor:pointer; border:1px solid transparent; background:none; color:var(--text); transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease; }
-  .btn:hover { transform:translateY(-2px); color:var(--text); }
-  .btn-sm { padding:9px 16px; font-size:14px; border-radius:10px; }
-  .btn-main { background:var(--gold); color:#111; }
-  .btn-main:hover { color:#111; box-shadow:0 10px 30px rgba(235,179,58,.28); }
-  .btn-alt { border-color:rgba(255,255,255,.16); }
-  .btn-alt:hover { border-color:rgba(255,255,255,.32); }
-  .btn .ico { width:18px; height:18px; flex:none; }
-  .btn .logo { width:24px; height:24px; flex:none; margin-left:-4px; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
-  .btn-main .logo { background:#fff; border-radius:50%; padding:1px; }
-  .btn-ff .ff-label { display:inline-flex; align-items:center; gap:8px; }
-  .btn-ff.is-soon { opacity:.6; cursor:default; }
-  .btn-ff.is-soon:hover { transform:none; }
-  .btn-ff .soon { font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px; }
+nav.top { position:sticky; top:12px; z-index:50; margin:12px auto 0; max-width:1180px; padding:0 12px; }
+nav.top .in { display:flex; align-items:center; gap:18px; height:56px; padding:0 10px 0 18px; border-radius:18px; background:rgba(20,20,24,.6); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px); border:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:9px; font-weight:700; font-size:17px; color:var(--text); }
+.brand img { width:26px; }
+.brand b { color:var(--gold); font-weight:inherit; }
+nav .links { display:flex; gap:22px; margin-left:auto; font-size:14px; }
+nav .links a { color:#c9c9cf; }
+.pill { display:inline-flex; align-items:center; gap:9px; border-radius:999px; font:600 16.5px "Geist",sans-serif; padding:14px 24px; border:0; cursor:pointer; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s; white-space:nowrap; color:var(--text); }
+.pill:hover { transform:scale(1.03); }
+.pill-sm { padding:8px 15px; font-size:13.5px; }
+.pill-gold { background:var(--gold); color:#111; }
+.pill-gold:hover { box-shadow:0 0 0 6px rgba(235,179,58,.18); }
+.pill-ghost { background:rgba(255,255,255,.08); }
+.pill img { width:22px; height:22px; background:#fff; border-radius:50%; padding:1px; }
+.pill small { font-size:12px; opacity:.6; font-weight:500; }
+.cbox { position:absolute; top:44px; right:0; width:300px; padding:18px; border-radius:18px; background:rgba(28,28,32,.95); border:1px solid var(--line); box-shadow:0 30px 60px rgba(0,0,0,.5); display:flex; flex-direction:column; gap:10px; font-size:14px; color:var(--muted); }
+.cbox[hidden] { display:none; }
+.cbox code { font:600 15px "Geist Mono",monospace; color:var(--text); padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.06); user-select:all; }
+.cbox button { font:600 14px "Geist",sans-serif; padding:11px; border:0; border-radius:999px; background:var(--gold); color:#111; cursor:pointer; }
 
-  .contact-wrap { position:relative; }
-  .contact-box { position:absolute; z-index:20; top:calc(100% + 10px); right:0; width:300px; max-width:calc(100vw - 48px); display:flex; flex-direction:column; gap:12px; padding:18px; background:#15151a; border:1px solid rgba(255,255,255,.14); border-radius:14px; box-shadow:0 20px 50px rgba(0,0,0,.55); animation:pop .18s ease; }
-  .contact-box p { margin:0; color:var(--muted); font-size:14px; }
-  .contact-box .btn { justify-content:center; }
-  .contact-box .contact-mail { font-size:15px; padding:10px 12px; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:8px; }
-  @keyframes pop { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
-  .btn-copy.is-done { background:#3ecf8e; color:#0b0b0d; }
-  @media (max-width:600px) { .contact-box { left:0; right:auto; } }
-  .contact-box[hidden] { display:none; }
-  /* Page text can't be selected or copied; only the e-mail address can. */
-  body { -webkit-user-select:none; user-select:none; }
-  .contact-mail, input, textarea { -webkit-user-select:text; user-select:text; }
-  .contact-mail { font:600 16px/1.4 "Geist Mono",ui-monospace,Consolas,monospace; color:var(--text); user-select:all; }
-  .link-copy { font:inherit; font-size:13px; color:var(--gold); background:none; border:1px solid var(--line); border-radius:6px; padding:1px 8px; cursor:pointer; }
-
-  .hero { display:flex; flex-wrap:wrap; gap:48px; align-items:center; padding:56px 0 0; }
-  .hero-copy { flex:1 1 420px; min-width:0; }
-  .hero h1 { margin:18px 0 0; font-size:clamp(40px,5vw,66px); line-height:1.03; letter-spacing:-.045em; font-weight:750; }
-  .hero h1 span { color:var(--gold); }
-  .lead { margin:22px 0 0; font-size:18px; line-height:1.6; color:var(--muted); max-width:540px; }
-  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
-  .ticks { display:flex; gap:22px; flex-wrap:wrap; margin-top:24px; font-size:14px; color:#8b8b94; }
-  .ticks b { color:var(--green); font-weight:400; margin-right:6px; }
-  /* Big video under the centred hero copy, so the UI in the video is readable. */
-  .hero { justify-content:center; text-align:center; }
-  .hero-copy { flex:1 1 100%; display:flex; flex-direction:column; align-items:center; }
-  .hero h1 { max-width:900px; }
-  .hero .lead { margin-left:auto; margin-right:auto; max-width:640px; }
-  .hero .cta, .hero .ticks { justify-content:center; }
-  .hero-video { flex:1 1 100%; max-width:1180px; min-width:0; text-align:left; }
-  .sound-btn.nudge { animation:nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 0%,100% { box-shadow:0 0 0 0 rgba(235,179,58,.55); } 50% { box-shadow:0 0 0 10px rgba(235,179,58,0); } }
-  .video-frame { position:relative; border-radius:20px; padding:1px; background:linear-gradient(135deg, rgba(235,179,58,.6), rgba(255,255,255,.05) 45%, rgba(59,130,246,.4)); box-shadow:0 50px 120px rgba(0,0,0,.7), 0 0 100px rgba(235,179,58,.15); transition:transform .6s ease; }
-  .sound-btn { position:absolute; left:16px; top:16px; z-index:5; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.25); background:rgba(10,10,14,.72); backdrop-filter:blur(6px); color:#fff; font:600 14px/1 inherit; font-family:inherit; cursor:pointer; transition:background .2s, opacity .3s; }
-  .sound-btn:hover { background:rgba(235,179,58,.9); color:#111; }
-  .sound-btn[hidden] { display:none; }
-  .video-frame video { position:relative; z-index:0; }
-  .video-frame video, .video-frame img { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:19px; background:#000; }
-
-  section.block { padding-top:130px; }
-  .center { text-align:center; }
-  h2 { margin:14px 0 0; font-size:clamp(32px,4vw,50px); line-height:1.08; letter-spacing:-.04em; font-weight:720; }
-  .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:30px; }
-  .tab { font:inherit; font-size:15px; font-weight:600; padding:11px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.12); background:transparent; color:var(--muted); cursor:pointer; transition:background .2s ease, border-color .2s ease, color .2s ease; }
-  .tab:hover { border-color:rgba(255,255,255,.3); color:#fff; }
-  .tab[aria-selected="true"] { color:#fff; background:rgba(255,255,255,.07); border-color:var(--c); box-shadow:0 0 24px color-mix(in srgb, var(--c) 30%, transparent); }
-  .panel { margin-top:30px; border-radius:24px; border:1px solid var(--line); background:var(--card); display:flex; flex-wrap:wrap; overflow:hidden; box-shadow:0 0 90px color-mix(in srgb, var(--c) 12%, transparent); }
-  .panel[hidden] { display:none; }
-  .panel.show { animation:pin .45s ease both; }
-  @keyframes pin { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
-  .panel-shot { flex:1.6 1 520px; min-width:0; background:#0c0c0f; }
-  .panel-shot img { display:block; width:100%; height:auto; aspect-ratio:16/10; }
-  .panel-text { flex:1 1 320px; min-width:0; padding:40px 36px; display:flex; flex-direction:column; justify-content:center; }
-  .panel-text .kicker { color:var(--c); display:flex; align-items:center; gap:10px; }
-  .panel-text .kicker i { width:9px; height:9px; border-radius:50%; background:var(--c); box-shadow:0 0 12px var(--c); }
-  .panel-text h3 { margin:14px 0 0; font-size:32px; line-height:1.1; font-weight:720; letter-spacing:-.035em; }
-  .panel-text ul { list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
-  .panel-text li { display:flex; gap:12px; font-size:16px; line-height:1.5; color:#c4c4cc; }
-  .panel-text li:before { content:""; flex:none; margin-top:8px; width:7px; height:7px; border-radius:2px; background:var(--c); }
-  .also { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:26px; font-size:14px; color:var(--muted); }
-  .also span { padding:6px 12px; border-radius:999px; border:1px solid var(--line); }
-
-  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:34px; }
-  .step { padding:28px; border-radius:20px; border:1px solid var(--line); background:var(--card); transition:transform .18s ease, border-color .2s ease; }
-  .step:hover { transform:translateY(-4px); border-color:rgba(235,179,58,.45); }
-  .step .mono { color:var(--gold); font-size:15px; }
-  .step h3 { margin:14px 0 0; font-size:21px; font-weight:680; }
-  .step p { margin:8px 0 0; color:var(--muted); font-size:15.5px; line-height:1.55; }
-
-  .faq { max-width:860px; margin:30px auto 0; display:flex; flex-direction:column; gap:10px; }
-  details { border-radius:14px; border:1px solid var(--line); background:var(--card); padding:0 22px; transition:border-color .2s ease; }
-  details:hover { border-color:rgba(255,255,255,.2); }
-  summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px; padding:18px 0; font-size:17px; font-weight:620; }
-  summary::-webkit-details-marker { display:none; }
-  summary:after { content:"+"; margin-left:auto; color:var(--gold); font-size:22px; line-height:1; }
-  details[open] summary:after { content:"−"; }
-  details p { margin:0 0 18px; color:var(--muted); font-size:15.5px; line-height:1.6; }
-
-  .final { margin-top:130px; border-radius:26px; padding:56px 32px; text-align:center; border:1px solid rgba(235,179,58,.3); background:radial-gradient(600px 260px at 50% 0%, rgba(235,179,58,.16), transparent 70%), var(--card); }
-  .final > img { width:64px; height:64px; }
-  .final-mail { margin:16px 0 0; font:500 14px/1.4 "Geist Mono",ui-monospace,Consolas,monospace; color:var(--muted); }
-  .final h2 { margin-top:16px; }
-  .final .cta { justify-content:center; }
-
-  footer { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:90px 0 48px; color:var(--dim); font-size:14px; line-height:1.7; }
-  footer img { width:28px; height:28px; }
-  footer > span { flex:1 1 600px; }
+/* hero assembly */
+.hero { height:230vh; position:relative; }
+.hstage { position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.hcopy { text-align:center; position:absolute; top:14vh; left:0; right:0; padding:0 24px; z-index:3; pointer-events:none; }
+.hcopy > * { pointer-events:auto; }
+.hcopy .k { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font-size:14px; color:#d0d0d5; }
+.hcopy .k i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); }
+.hcopy h1 { margin:18px auto 0; max-width:12ch; font-size:clamp(48px,7.6vw,108px); line-height:.98; letter-spacing:-.055em; font-weight:750; }
+.hcopy h1 span { background:linear-gradient(90deg,#a78bfa,#EBB33A 50%,#3FC57A); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hcta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+.scene { position:absolute; top:58vh; left:50%; width:1000px; height:560px; margin-left:-500px; perspective:1400px; transform-origin:50% 0; }
+.scene .board { position:absolute; inset:0; border-radius:24px; background:rgba(16,16,20,.9); border:1px solid var(--line); box-shadow:0 60px 140px rgba(0,0,0,.7); opacity:var(--bo,0); }
+.pc { position:absolute; border-radius:14px; background:#17171c; border:1px solid rgba(255,255,255,.1); box-shadow:0 20px 50px rgba(0,0,0,.5); will-change:transform; transform-style:preserve-3d; }
+.side { left:16px; top:16px; width:190px; height:528px; padding:16px 12px; }
+.side .sb { display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; padding:0 6px 14px; }
+.side .sb img { width:22px; }
+.side .sb b { color:var(--gold); font-weight:inherit; }
+.side .g { font:600 10px "Geist Mono",monospace; letter-spacing:.14em; color:var(--dim); padding:12px 8px 6px; }
+.side a { display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:9px; font-size:13.5px; color:#b9b9c0; }
+.side a:before { content:""; width:7px; height:7px; border-radius:2px; background:var(--c); }
+.side a.on { background:rgba(167,139,250,.14); color:#fff; }
+.kp { top:16px; width:180px; height:86px; padding:14px 16px; }
+.kp span { display:block; font-size:12px; color:var(--muted); }
+.kp b { font-size:24px; letter-spacing:-.03em; font-weight:650; }
+.lr { left:222px; width:762px; height:74px; display:grid; grid-template-columns:44px 1fr 90px 120px; gap:14px; align-items:center; padding:0 18px; }
+.lr img { width:44px; height:44px; border-radius:10px; }
+.lr b { display:block; font-size:15px; }
+.lr small { font-size:12px; color:var(--dim); }
+.lr .p { text-align:right; font:650 19px "Geist Mono",monospace; }
+.lr .p small { display:block; font:500 11px "Geist",sans-serif; }
+.tag { justify-self:end; font:650 10.5px "Geist",sans-serif; letter-spacing:.05em; padding:5px 10px; border-radius:999px; white-space:nowrap; }
+.good { color:#5be39a; background:rgba(63,197,122,.14); } .bad { color:#ff8b7d; background:rgba(239,96,80,.15); } .fair { color:#f3c35a; background:rgba(235,179,58,.13); } .unr { color:#f3c35a; box-shadow:inset 0 0 0 1px rgba(235,179,58,.55); }
+.toast { width:300px; padding:14px 16px; display:flex; gap:12px; align-items:center; background:rgba(40,40,46,.92); border-color:rgba(239,96,80,.4); }
+.toast img { width:38px; height:38px; border-radius:9px; }
+.toast b { display:block; font-size:13.5px; }
+.toast span { font-size:12.5px; color:#c8c8ce; }
+.chip { padding:10px 14px; font-weight:650; font-size:14px; color:#5be39a; background:rgba(20,40,28,.92); border-color:rgba(63,197,122,.4); }
 
 
-  .addon-badge { display:inline-flex; align-items:center; gap:8px; margin-bottom:18px; padding:7px 14px; border-radius:999px; border:1px solid rgba(235,179,58,.35); background:rgba(235,179,58,.08); color:var(--gold2); font-size:14px; font-weight:600; }
-  .addon-badge svg { width:16px; height:16px; color:var(--gold); }
-  /* Register on MetaForge: step 1 before the install buttons (own blue, so it reads as MetaForge, not ArcTrader) */
-  .cta-steps { align-items:flex-end; gap:14px; }
-  .step-cta { display:flex; flex-direction:column; gap:8px; }
-  .step-cta .step-no { font:600 12px/1 "Geist Mono",ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
-  .hero .step-cta .step-no { text-align:left; }
-  .step-cta .step-no i { font-style:normal; display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--blue); color:#06121b; margin-right:6px; letter-spacing:0; }
-  .step-cta.s2 .step-no i { background:var(--gold); }
-  .step-cta .step-row { display:flex; gap:12px; flex-wrap:wrap; }
-  .step-arrow { align-self:center; margin-top:24px; color:var(--dim); font-size:22px; }
-  .btn-mf { background:var(--blue); color:#06121b; box-shadow:0 0 0 6px rgba(59,167,232,.15); }
-  .btn-mf:hover { color:#06121b; box-shadow:0 0 0 6px rgba(59,167,232,.22), 0 10px 30px rgba(59,167,232,.3); }
-  .mf-hint { max-width:640px; margin:12px auto 0; font-size:13.5px; line-height:1.5; color:var(--dim); }
-  @media (max-width:760px) {
-    .step-arrow { display:none; }
-    .step-cta { width:100%; align-items:center; }
-    .step-cta .step-row { justify-content:center; }
-    .video-frame { transform:none; }
-    .hero { padding-top:28px; gap:36px; }
-    section.block { padding-top:90px; }
-    .panel-text { padding:28px 22px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    *, *:before, *:after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-    .video-frame { transform:none; }
-  }
-  /* ---- Android phone section ---- */
-  .phone { position:relative; width:250px; aspect-ratio:390/844; flex:none; border-radius:38px; padding:9px; background:linear-gradient(150deg,#34343c,#131317 40%,#0b0b0e); box-shadow:0 0 0 1px rgba(255,255,255,.08) inset, 0 40px 90px rgba(0,0,0,.65); }
-  .phone:after { content:""; position:absolute; top:17px; left:50%; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:#050507; box-shadow:0 0 0 1.5px #1e1e24; }
-  .phone img { display:block; width:100%; height:100%; object-fit:cover; object-position:top; border-radius:30px; background:#09090b; }
-  .and-chip { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; border:1px solid rgba(61,220,132,.4); background:rgba(61,220,132,.08); color:#9ff0c4; font-size:14px; font-weight:600; text-decoration:none; }
-  .and-chip:hover { color:#c9f7dd; border-color:rgba(61,220,132,.7); }
-  .and-chip svg { width:17px; height:17px; color:#3DDC84; }
-  .soon-chip { font-size:12px; font-weight:600; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 9px; }
-  .btn-and { background:#3DDC84; color:#04150b; }
-  .btn-and:hover { color:#04150b; box-shadow:0 10px 30px rgba(61,220,132,.3); }
-  .btn-and .logo { background:#fff; border-radius:50%; padding:1px; }
-  .btn-and.is-soon { opacity:.75; cursor:default; }
-  .btn-and.is-soon:hover { transform:none; box-shadow:none; }
-  .btn-and .and-label { display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
-  .btn-and .soon { white-space:nowrap; font-size:12px; font-weight:600; border:1px solid rgba(4,21,11,.35); border-radius:999px; padding:0 8px; }
-  .qr[hidden] { display:none; }
-  .ios-note { margin-top:16px; font-size:13.5px; color:var(--dim); }
-  .ios-note a { color:var(--muted); }
-  .and-steps { list-style:none; counter-reset:s; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:12px; }
-  .and-steps li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; color:#c4c4cc; font-size:16px; }
-  .and-steps li:before { content:counter(s); flex:none; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:rgba(61,220,132,.14); color:#3DDC84; font:600 13px/1 "Geist Mono",monospace; margin-top:1px; }
+/* bento */
+.bento-sec { padding:120px 0 0; }
+.bhead { text-align:center; }
+.bhead .sub { margin:14px auto 0; max-width:560px; }
+.bento { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:260px; gap:16px; margin-top:50px; }
+.t { position:relative; border-radius:26px; background:var(--card); border:1px solid var(--line); overflow:hidden; padding:24px; display:flex; flex-direction:column; transition:border-color .3s, transform .5s cubic-bezier(.2,.8,.2,1); }
+.t:hover { border-color:rgba(255,255,255,.18); transform:translateY(-3px); }
+.t:before { content:""; position:absolute; inset:0; background:radial-gradient(400px 200px at var(--x,50%) var(--y,0%), rgba(255,255,255,.06), transparent 70%); opacity:0; transition:opacity .3s; pointer-events:none; }
+.t:hover:before { opacity:1; }
+.t .lb { font-size:13px; font-weight:650; color:var(--c); }
+.t h3 { margin:4px 0 0; font-size:22px; letter-spacing:-.03em; font-weight:650; line-height:1.15; }
+.w2 { grid-column:span 2; } .h2 { grid-row:span 2; }
+.mfeed { position:relative; flex:1; margin-top:16px; overflow:hidden; border-radius:14px; background:rgba(0,0,0,.25); }
+.mfeed .r { position:absolute; left:0; right:0; height:60px; display:grid; grid-template-columns:38px 1fr auto; gap:12px; align-items:center; padding:0 14px; border-bottom:1px solid var(--line); transition:transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s; }
+.mfeed .r img { width:38px; height:38px; border-radius:9px; }
+.mfeed .r b { font-size:14.5px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mfeed .r .p { font:650 16px "Geist Mono",monospace; text-align:right; }
+.mfeed .r .p .tag { display:block; margin-top:3px; }
+.mnot { margin-top:auto; display:flex; gap:12px; align-items:center; padding:12px 14px; border-radius:16px; background:rgba(50,50,56,.7); border:1px solid rgba(255,255,255,.1); animation:drop 4s cubic-bezier(.2,1.2,.3,1) infinite; }
+@keyframes drop { 0% { transform:translateY(-40px) scale(.9); opacity:0; } 12%, 80% { transform:none; opacity:1; } 100% { transform:translateY(10px); opacity:0; } }
+.mnot img { width:36px; height:36px; border-radius:9px; }
+.mnot b { display:block; font-size:13.5px; }
+.mnot span { font-size:12.5px; color:#c8c8ce; }
+.pcheck { margin-top:auto; }
+.pcheck .n { font:750 54px/1 "Geist",sans-serif; letter-spacing:-.05em; }
+.pcheck .n small { font-size:15px; color:var(--muted); font-weight:500; letter-spacing:0; margin-left:6px; }
+.pcheck .bar { position:relative; height:9px; border-radius:999px; background:rgba(255,255,255,.08); margin-top:16px; }
+.pcheck .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:var(--green); box-shadow:0 0 18px var(--green); animation:fillb 4s ease-in-out infinite; }
+@keyframes fillb { 0% { width:0; } 40%, 85% { width:38%; } 100% { width:38%; opacity:.4; } }
+.pcheck .bar u { position:absolute; left:60%; top:-7px; bottom:-7px; width:2px; background:#fff; }
+.pcheck .tg { display:flex; justify-content:space-between; margin-top:14px; font-size:13.5px; color:var(--muted); }
+.peak { margin-top:auto; font:700 clamp(34px,3.4vw,46px)/1 "Geist",sans-serif; letter-spacing:-.045em; }
+.peak small { display:block; margin-top:8px; font-size:13.5px; color:var(--muted); font-weight:500; letter-spacing:0; }
+.bars { display:flex; align-items:flex-end; gap:4px; height:60px; margin-top:14px; }
+.bars i { flex:1; border-radius:3px 3px 0 0; background:rgba(255,255,255,.12); }
+.bars i.hi { background:var(--gold); }
+.timg { margin:18px -24px -24px 0; flex:1; border-radius:14px 0 0 0; overflow:hidden; background:#0c0c0e; }
+.timg img { display:block; width:140%; max-width:none; transition:transform 6s ease; }
+.t:hover .timg img { transform:translate(-6%,-4%); }
+.tphone { display:flex; gap:18px; align-items:flex-end; }
+.tphone .ph { flex:none; width:150px; aspect-ratio:390/844; border-radius:26px; padding:6px; background:linear-gradient(145deg,#4a4a52,#141417 40%); margin-bottom:-90px; box-shadow:0 30px 60px rgba(0,0,0,.6); }
+.tphone .ph img { width:100%; height:100%; object-fit:cover; object-position:top; border-radius:21px; display:block; }
 
-  .and-card { margin-top:34px; display:grid; grid-template-columns:1fr auto 1fr; gap:40px; align-items:center; padding:48px 40px; border-radius:28px; border:1px solid rgba(61,220,132,.28); background:radial-gradient(500px 340px at 50% 40%, rgba(61,220,132,.16), transparent 70%), var(--card); }
-  .and-feats { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:22px; }
-  .and-feats li { display:flex; flex-direction:column; gap:4px; }
-  .and-feats b { font-size:19px; font-weight:680; }
-  .and-feats span { color:var(--muted); font-size:15.5px; line-height:1.5; }
-  .and-feats li:before { content:""; width:26px; height:3px; border-radius:2px; background:#3DDC84; margin-bottom:6px; }
-  .and-stage { position:relative; }
-  .and-stage .phone { width:280px; }
-  .and-stage .phone img { position:absolute; inset:9px; width:calc(100% - 18px); height:calc(100% - 18px); opacity:0; transition:opacity .8s ease; }
-  .and-stage .phone img.on { opacity:1; }
-  .and-dots { display:flex; gap:8px; justify-content:center; margin-top:18px; }
-  .and-dots button { font:inherit; font-size:13px; color:var(--muted); background:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; cursor:pointer; }
-  .and-dots button.on { color:#04150b; background:#3DDC84; border-color:#3DDC84; }
-  .and-get { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
-  .qr { display:flex; align-items:center; gap:16px; padding:14px; border-radius:16px; border:1px solid var(--line); background:rgba(255,255,255,.03); }
-  .qr img { width:104px; height:104px; border-radius:10px; background:#fff; }
-  .qr p { margin:0; font-size:14.5px; color:var(--muted); max-width:170px; }
-  .qr p b { color:var(--text); display:block; font-size:16px; }
-  @media (max-width:760px) {
-    .and-card { gap:22px; padding:26px 16px; margin-top:24px; }
-    .and-feats { display:none; }
-    .and-stage .phone { width:220px; }
-    .and-dots { margin-top:12px; }
-  }
-  @media (max-width:420px) { .btn-and { padding:13px 18px; font-size:16px; } }
-  @media (max-width:980px) { .and-card { grid-template-columns:1fr; justify-items:center; text-align:center; padding:36px 22px; } .and-feats li { align-items:center; } .and-get { align-items:center; } .qr { display:none; } }
+
+/* steps + final */
+.steps { padding:160px 0 0; }
+.sline { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:44px; }
+.s { padding:30px; border-radius:26px; background:var(--card); border:1px solid var(--line); }
+.s i { display:grid; place-items:center; width:44px; height:44px; border-radius:14px; background:var(--c); color:#111; font:700 18px "Geist Mono",monospace; font-style:normal; box-shadow:0 0 30px color-mix(in srgb, var(--c) 45%, transparent); }
+.s h3 { margin:20px 0 0; font-size:24px; letter-spacing:-.03em; font-weight:650; }
+.s p { margin:8px 0 0; color:var(--muted); }
+.final { margin:160px auto 0; max-width:1180px; padding:100px 24px; border-radius:36px; text-align:center; position:relative; overflow:hidden; background:linear-gradient(180deg, rgba(235,179,58,.12), rgba(167,139,250,.06) 60%, transparent), rgba(255,255,255,.02); border:1px solid var(--line); }
+.final img { width:84px; filter:drop-shadow(0 20px 40px rgba(235,179,58,.4)); }
+.final h2 { margin-top:22px; }
+.fine { padding:40px 24px 50px; color:var(--dim); font-size:12.5px; text-align:center; }
+.vmodal { position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.88); display:grid; place-items:center; padding:4vw; }
+.vmodal[hidden] { display:none; }
+.vmodal video { width:min(1200px,100%); border-radius:18px; background:#000; }
+.vclose { position:absolute; top:18px; right:18px; }
+.rv { opacity:0; transform:translateY(40px); transition:opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) { *, *:before, *:after { animation:none !important; transition:none !important; } .rv { opacity:1; transform:none; } }
+@media (max-width:900px) {
+  nav .links { display:none; }
+  nav .sp-m { margin-left:auto; }
+  .bento { grid-template-columns:1fr; grid-auto-rows:auto; }
+  .w2, .h2 { grid-column:auto; grid-row:auto; }
+  .t { min-height:240px; }
+  .mfeed { min-height:300px; }
+  .sline { grid-template-columns:1fr; }
+  .hcopy { top:12vh; }
+}
+
+
+.w4 { grid-column:span 4; }
+.w4 .timg img { width:100%; }
+.trend { flex:1; display:grid; grid-template-columns:200px 1fr; gap:18px; margin-top:14px; min-height:0; }
+.tnums { display:flex; flex-direction:column; justify-content:center; gap:16px; font-size:13px; color:var(--muted); }
+.tnums .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--d); margin-right:7px; box-shadow:0 0 8px var(--d); }
+.tnums b { display:block; font:700 24px/1.15 "Geist",sans-serif; letter-spacing:-.03em; color:var(--text); font-variant-numeric:tabular-nums; }
+.tnums em { font-style:normal; font-size:12.5px; color:#5be39a; }
+.tnums p { margin:auto 0 0; font-size:13px; line-height:1.4; color:#b9b9c0; }
+.tchart { position:relative; min-height:0; }
+.spark2 { width:100%; height:100%; display:block; overflow:visible; }
+.spark2 .ax line { stroke:rgba(255,255,255,.07); stroke-width:1; vector-effect:non-scaling-stroke; }
+.spark2 .ax text { fill:#6c6c74; font:500 10px "Geist Mono",monospace; text-anchor:end; }
+.spark2 .ax text[y="140"] { text-anchor:middle; }
+.spark2 path.l { fill:none; stroke-width:2.2; stroke-linejoin:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .3s; }
+.spark2 path.g { stroke:var(--green); filter:drop-shadow(0 0 6px rgba(63,197,122,.5)); }
+.spark2 path.r { stroke:var(--red); filter:drop-shadow(0 0 6px rgba(239,96,80,.5)); transition-delay:.6s; }
+.t.in .spark2 path.l { stroke-dashoffset:0; }
+.tphone > div:first-child { flex:1; align-self:center; }
+.w2 .tphone { flex:1; align-items:center; }
+.w2 .tphone .ph { align-self:flex-end; }
+.tp { margin:10px 0 0; font-size:15px; color:#b9b9c0; line-height:1.45; max-width:30ch; }
+.soon { display:inline-block; margin-top:14px; padding:6px 12px; border-radius:999px; font:650 12px "Geist",sans-serif; color:#3DDC84; background:rgba(61,220,132,.12); box-shadow:inset 0 0 0 1px rgba(61,220,132,.35); }
+@media (max-width:900px) { .w4 { grid-column:auto; } .trend { grid-template-columns:1fr; } .tchart { height:150px; } .tphone .ph { width:120px; } }
+.final .pill img { width:22px; height:22px; filter:none; }
+.pill img { background:none !important; padding:0 !important; border-radius:0 !important; }
+
+/* production extras */
+.pill.is-soon { cursor:default; opacity:.85; }
+.pill.is-soon:hover { transform:none; }
+.pill small { margin-left:2px; }
+.stores { display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.s .stores a { display:inline-flex; align-items:center; gap:9px; width:max-content; padding:9px 14px; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid var(--line); color:var(--text); font-size:14.5px; font-weight:600; transition:background .2s, border-color .2s; }
+.s .stores a:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.2); }
+.s .stores a.is-soon { color:var(--muted); cursor:default; }
+.stores a.is-soon:hover { background:rgba(255,255,255,.06); border-color:var(--line); }
+.stores small { font-size:12px; opacity:.7; font-weight:500; }
+.and-btn { margin-top:14px; }
+.and-btn[hidden], .soon[hidden] { display:none !important; }
+.faqs { padding:160px 0 0; max-width:820px; }
+.faq { margin-top:40px; display:flex; flex-direction:column; gap:10px; }
+.faq details { border-radius:20px; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border:1px solid var(--line); padding:0 24px; transition:border-color .3s; }
+.faq details[open] { border-color:rgba(255,255,255,.16); }
+.faq summary { cursor:pointer; list-style:none; padding:20px 0; font-size:18px; font-weight:650; letter-spacing:-.02em; display:flex; justify-content:space-between; gap:16px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary:after { content:"+"; font:400 24px/1 "Geist",sans-serif; color:var(--gold); transition:transform .3s; }
+.faq details[open] summary:after { transform:rotate(45deg); }
+.faq p { margin:0 0 20px; color:#b9b9c0; }
+.faq a, .fine a, .s a { color:var(--gold); }
+.coffee { margin:22px 0 0; font-size:15px; }
+.coffee a { color:#d9d9de; }
+.fine { display:flex; gap:12px; align-items:center; justify-content:center; max-width:980px; margin:0 auto; line-height:1.6; }
+.fine img { flex:none; opacity:.8; }
+.link-copy { font:600 12px "Geist",sans-serif; color:var(--text); background:rgba(255,255,255,.08); border:0; border-radius:999px; padding:3px 10px; cursor:pointer; }
+.contact-mail { user-select:all; }
+@media (max-width:900px) { .fine { flex-direction:column; text-align:center; } }
+/* ===== K: ultra layer ===== */
+body { cursor:default; }
+.grain { position:fixed; inset:-50%; z-index:60; pointer-events:none; opacity:.05; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation:grain 1.2s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+.mesh { overflow:hidden; }
+.mesh i { position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(80px); opacity:.16; animation:orb 26s ease-in-out infinite alternate; }
+.mesh i:nth-child(1) { background:#7c5cff; left:-20vmax; top:-25vmax; }
+.mesh i:nth-child(2) { background:#EBB33A; right:-25vmax; top:-10vmax; opacity:.11; animation-duration:32s; animation-direction:alternate-reverse; }
+.mesh i:nth-child(3) { background:#1f8fd6; left:20vmax; bottom:-35vmax; opacity:.10; animation-duration:38s; }
+@keyframes orb { to { transform:translate(10vmax,8vmax) scale(1.15); } }
+.cglow { position:fixed; left:0; top:0; width:560px; height:560px; margin:-280px 0 0 -280px; border-radius:50%; pointer-events:none; z-index:0; background:radial-gradient(circle, rgba(235,179,58,.07), rgba(167,139,250,.04) 40%, transparent 70%); transition:opacity .4s; opacity:0; }
+.progress { position:fixed; left:0; top:0; height:2px; width:100%; z-index:70; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#a78bfa,#EBB33A,#3FC57A); box-shadow:0 0 12px rgba(235,179,58,.6); }
+nav.top { transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+nav.top.hide { transform:translateY(-90px); }
+.pill-gold { position:relative; overflow:hidden; background:linear-gradient(180deg,#f3c252,#e0a52c); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 10px 30px rgba(235,179,58,.25); }
+.pill-gold:after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); animation:shine 5s ease-in-out infinite; }
+@keyframes shine { 0%,70% { left:-60%; } 100% { left:140%; } }
+.mag { transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s; }
+
+/* hero intro + type */
+.hcopy h1 { font-size:clamp(46px,7.8vw,116px); max-width:11.5ch; }
+.hcopy h1 span.w { background:none; color:var(--text); }
+.hcopy h1 .w { display:inline-block; opacity:0; transform:translateY(.5em) rotateX(-40deg); filter:blur(10px); transition:opacity 1s, transform 1.1s cubic-bezier(.2,.9,.2,1), filter 1s; transform-origin:50% 100%; }
+.ready .hcopy h1 .w { opacity:1; transform:none; filter:none; }
+.hcopy h1 span.grad { background:linear-gradient(90deg,#a78bfa,#EBB33A 35%,#3FC57A 65%,#a78bfa); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:flow 8s linear infinite; padding-bottom:.08em; }
+@keyframes flow { to { background-position:-200% 0; } }
+.hcopy .k, .hcta { opacity:0; transform:translateY(16px); transition:opacity 1s .2s, transform 1s .2s cubic-bezier(.2,.8,.2,1); }
+.ready .hcopy .k, .ready .hcta { opacity:1; transform:none; }
+.ready .hcta { transition-delay:.9s; }
+.hcopy .note { display:block; margin-top:14px; font-size:13.5px; color:var(--dim); opacity:0; transition:opacity 1s 1.3s; }
+.ready .hcopy .note { opacity:1; }
+.scue { position:absolute; bottom:28px; right:40px; font:600 11px "Geist Mono",monospace; letter-spacing:.2em; color:var(--dim); display:flex; flex-direction:column; align-items:center; gap:10px; z-index:4; }
+.scue i { width:1px; height:42px; background:linear-gradient(var(--gold),transparent); animation:cue 2s ease-in-out infinite; transform-origin:top; }
+@keyframes cue { 0% { transform:scaleY(0); } 50% { transform:scaleY(1); } 100% { transform:scaleY(1); opacity:0; } }
+
+.scene { top:64vh; }
+/* glass board */
+.scene .board { background:linear-gradient(180deg,rgba(24,24,30,.92),rgba(12,12,16,.94)); box-shadow:0 80px 160px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.04), inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden; }
+.scene .board:before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:conic-gradient(from var(--ang,0deg), transparent 0 60%, rgba(235,179,58,.8), rgba(167,139,250,.8), transparent 85%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity 1s; }
+.scene.alive .board:before { opacity:1; animation:spin 6s linear infinite; }
+@property --ang { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+@keyframes spin { to { --ang:360deg; } }
+.pc { background:linear-gradient(180deg,#1b1b21,#141418); box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); }
+.sheen { position:absolute; inset:0; border-radius:24px; overflow:hidden; pointer-events:none; z-index:20; }
+.sheen:after { content:""; position:absolute; top:-20%; bottom:-20%; left:-40%; width:30%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent); transform:skewX(-18deg); }
+.scene.alive .sheen:after { animation:sweep 1.6s cubic-bezier(.4,0,.2,1) .1s 1 forwards; }
+@keyframes sweep { to { left:130%; } }
+.side a.on { position:relative; }
+.side a.on:after { content:""; margin-left:auto; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(63,197,122,.7); }
+.scene.alive .side a.on:after { animation:ping 1.8s infinite; }
+@keyframes ping { 0% { box-shadow:0 0 0 0 rgba(63,197,122,.7); } 100% { box-shadow:0 0 0 10px rgba(63,197,122,0); } }
+.lr .flash { position:absolute; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(90deg,rgba(63,197,122,.22),transparent 60%); opacity:0; }
+.scene.alive .lr.first .flash { animation:flash 3.2s ease-out .4s infinite; }
+@keyframes flash { 0% { opacity:0; } 10% { opacity:1; } 60%, 100% { opacity:0; } }
+.toast { overflow:visible; }
+.scene.alive .toast { animation:bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(-6px); } }
+.scene.alive .toast:before { content:""; position:absolute; inset:-1px; border-radius:inherit; border:1px solid rgba(239,96,80,.7); animation:ring 2.4s ease-out infinite; }
+@keyframes ring { from { opacity:1; transform:scale(1); } to { opacity:0; transform:scale(1.12,1.4); } }
+.floor { position:absolute; left:50%; bottom:-120px; width:1200px; height:240px; margin-left:-600px; background:radial-gradient(closest-side, rgba(235,179,58,.18), transparent); filter:blur(30px); opacity:var(--bo,0); pointer-events:none; }
+
+/* ribbon */
+.ribbon { padding:110px 0 0; overflow:hidden; -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+.rtrack { display:flex; gap:14px; width:max-content; animation:slide 60s linear infinite; }
+.rtrack.rev { animation-direction:reverse; animation-duration:72s; margin-top:14px; }
+.ribbon:hover .rtrack { animation-play-state:paused; }
+@keyframes slide { to { transform:translateX(-50%); } }
+.it { display:flex; align-items:center; gap:12px; padding:10px 18px 10px 10px; border-radius:16px; background:rgba(255,255,255,.03); border:1px solid var(--line); white-space:nowrap; }
+.it img { width:42px; height:42px; border-radius:10px; }
+.it b { font-size:14.5px; font-weight:600; }
+.it em { font:650 15px "Geist Mono",monospace; font-style:normal; color:#e8e8ec; margin-left:6px; }
+
+/* act 2: verdict */
+.act { height:340vh; position:relative; margin-top:120px; }
+.astage { position:sticky; top:0; height:100vh; display:grid; place-items:center; overflow:hidden; }
+.awash { position:absolute; inset:0; background:radial-gradient(900px 600px at 50% 60%, var(--wc,rgba(63,197,122,.16)), transparent 70%); transition:background .8s; }
+.ahead { position:absolute; top:12vh; left:0; right:0; text-align:center; padding:0 24px; }
+.ahead .sub { margin-top:12px; }
+.vcard { position:relative; width:min(760px,92vw); padding:34px 36px 30px; border-radius:30px; background:linear-gradient(180deg,rgba(30,30,36,.85),rgba(16,16,20,.9)); border:1px solid var(--line); box-shadow:0 60px 120px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(16px); margin-top:10vh; }
+.vtop { display:flex; align-items:center; gap:18px; }
+.vtop img { width:72px; height:72px; border-radius:16px; transition:opacity .4s; }
+.vtop b { display:block; font-size:24px; letter-spacing:-.03em; font-weight:650; }
+.vtop small { color:var(--muted); font-size:14px; }
+.vprice { margin-left:auto; text-align:right; font:750 64px/1 "Geist",sans-serif; letter-spacing:-.05em; font-variant-numeric:tabular-nums; }
+.vprice small { display:block; font:500 14px "Geist",sans-serif; color:var(--muted); letter-spacing:0; margin-top:6px; }
+.scale { position:relative; height:12px; margin:44px 0 12px; border-radius:999px; background:linear-gradient(90deg, rgba(63,197,122,.5), rgba(235,179,58,.35) 50%, rgba(239,96,80,.5)); }
+.scale .med { position:absolute; left:50%; top:-14px; bottom:-14px; width:2px; margin-left:-1px; background:#fff; border-radius:2px; }
+.scale .med span { position:absolute; top:-24px; left:50%; transform:translateX(-50%); font:600 12px "Geist Mono",monospace; color:#fff; white-space:nowrap; }
+.scale .pin { position:absolute; top:50%; width:26px; height:26px; margin:-13px 0 0 -13px; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(255,255,255,.12), 0 0 30px var(--pc,var(--green)); }
+.scale .pin:after { content:""; position:absolute; inset:7px; border-radius:50%; background:var(--pc,var(--green)); }
+.slab { display:flex; justify-content:space-between; font:500 12.5px "Geist Mono",monospace; color:var(--dim); }
+.stamp { position:absolute; right:30px; top:-26px; padding:12px 20px; border-radius:14px; font:800 22px "Geist",sans-serif; letter-spacing:.02em; transform:rotate(-6deg) scale(var(--sc,0)); opacity:var(--so,0); transition:transform .5s cubic-bezier(.2,1.6,.4,1), opacity .3s; }
+.stamp.good { background:#123d27; color:#6ff0a8; box-shadow:0 0 0 2px #3FC57A, 0 20px 50px rgba(63,197,122,.35); }
+.stamp.bad { background:#40160f; color:#ff9b8e; box-shadow:0 0 0 2px #ef6050, 0 20px 50px rgba(239,96,80,.35); }
+.stamp.unr { background:#3a2c0c; color:#ffd36b; box-shadow:0 0 0 2px #EBB33A, 0 20px 50px rgba(235,179,58,.35); }
+.vnote { margin-top:22px; font-size:15.5px; color:#c9c9cf; min-height:1.5em; }
+.vdots { position:absolute; bottom:7vh; left:50%; transform:translateX(-50%); display:flex; gap:8px; }
+.vdots i { width:28px; height:4px; border-radius:2px; background:rgba(255,255,255,.15); overflow:hidden; position:relative; }
+.vdots i b { position:absolute; inset:0; background:#fff; transform-origin:0 50%; transform:scaleX(var(--f,0)); }
+
+/* bento ultra */
+.bento { perspective:1600px; }
+.t { transform-style:preserve-3d; transition:border-color .3s, transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); }
+.t:hover { transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px); box-shadow:0 40px 80px rgba(0,0,0,.5); }
+.t:after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 0%, transparent); transition:box-shadow .4s; }
+.t:hover:after { box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.t .lb { display:inline-flex; align-items:center; gap:7px; }
+.t .lb:before { content:""; width:6px; height:6px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); }
+.bars i { height:0; transition:height 1s cubic-bezier(.2,.8,.2,1); }
+.t.in .bars i { height:var(--h); }
+.spark { margin-top:auto; height:90px; width:100%; display:block; }
+.spark path.l { fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:600; stroke-dashoffset:600; transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .3s; filter:drop-shadow(0 0 8px rgba(235,179,58,.6)); }
+.spark path.a { fill:url(#sg); opacity:0; transition:opacity 1.2s 1.8s; }
+.t.in .spark path.l { stroke-dashoffset:0; } .t.in .spark path.a { opacity:1; }
+.spark circle { fill:#fff; opacity:0; transition:opacity .4s 2.6s; } .t.in .spark circle { opacity:1; animation:ping 1.8s 2.8s infinite; }
+.mfeed .r.new { background:linear-gradient(90deg,rgba(167,139,250,.16),transparent 70%); }
+
+/* promise ultra */
+.promise2 { height:220vh; position:relative; margin-top:80px; }
+.pstage { position:sticky; top:0; height:100vh; display:grid; place-items:center; text-align:center; }
+.pwords { display:flex; flex-direction:column; gap:.06em; font-size:clamp(56px,10vw,150px); font-weight:780; letter-spacing:-.06em; line-height:1; }
+.pwords div { opacity:.1; transform:scale(.96); transition:opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1), color .5s; }
+.pwords div.on { opacity:1; transform:none; }
+.pwords div span { display:inline-block; width:.42em; height:.42em; border-radius:50%; background:var(--green); margin-right:.16em; vertical-align:.1em; transform:scale(0); transition:transform .6s cubic-bezier(.2,1.6,.4,1); box-shadow:0 0 30px rgba(63,197,122,.7); }
+.pwords div.on span { transform:scale(1); }
+.pstage p { max-width:560px; margin:30px auto 0; opacity:0; transform:translateY(20px); transition:opacity .8s, transform .8s; }
+.pstage p.on { opacity:1; transform:none; }
+
+/* steps line */
+.sline { position:relative; }
+.s { position:relative; overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); }
+.s .num { position:absolute; right:18px; bottom:-30px; font:800 140px/1 "Geist",sans-serif; letter-spacing:-.06em; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.07); }
+.s.in i { animation:pop .7s cubic-bezier(.2,1.6,.4,1) both; }
+.s:nth-child(2).in i { animation-delay:.15s; } .s:nth-child(3).in i { animation-delay:.3s; }
+@keyframes pop { from { transform:scale(0) rotate(-30deg); } }
+
+/* final ultra */
+.final { isolation:isolate; }
+.final:before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:conic-gradient(from var(--ang,0deg), transparent 0 55%, #EBB33A, #a78bfa, transparent 90%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:spin 8s linear infinite; }
+.final .orbit { position:relative; width:180px; height:180px; margin:0 auto; display:grid; place-items:center; }
+.final .orbit i { position:absolute; inset:0; border-radius:50%; border:1px solid rgba(235,179,58,.25); animation:spin2 14s linear infinite; }
+.final .orbit i:nth-child(2) { inset:22px; border-color:rgba(167,139,250,.25); animation-duration:9s; animation-direction:reverse; }
+.final .orbit i:before { content:""; position:absolute; top:-4px; left:50%; width:8px; height:8px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); }
+.final .orbit i:nth-child(2):before { background:var(--violet); box-shadow:0 0 14px var(--violet); }
+@keyframes spin2 { to { transform:rotate(360deg); } }
+.final .orbit img { animation:float 5s ease-in-out infinite; }
+@keyframes float { 50% { transform:translateY(-8px); } }
+.final .sub { margin:16px auto 0; max-width:480px; }
+
+@media (prefers-reduced-motion:reduce) { .grain, .mesh i { animation:none !important; } .hcopy h1 .w, .hcopy .k, .hcta, .hcopy .note { opacity:1 !important; transform:none !important; filter:none !important; } .pwords div { opacity:1; } .pstage p { opacity:1; transform:none; } .bars i { height:var(--h); } .spark path.l { stroke-dashoffset:0; } }
+@media (max-width:900px) {
+  .cglow { display:none; }
+  .hcopy h1 { font-size:clamp(42px,12vw,64px); }
+  .hcopy .note { display:none; }
+  .vcard { padding:26px 20px 22px; margin-top:14vh; }
+  .vtop img { width:52px; height:52px; }
+  .vtop b { font-size:18px; }
+  .vprice { font-size:44px; }
+  .stamp { right:14px; font-size:17px; }
+  .ahead { top:9vh; }
+  .act { height:300vh; }
+  .scue { display:none; }
+}
+@media (max-width:560px) { .vtop { flex-wrap:wrap; } .vprice { margin-left:0; width:100%; text-align:left; } }
 </style>
 </head>
-<body>
-<div class="page">
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="img/icon-128.png" alt="" width="36" height="36"><span class="brand-name">Arc<b>Trader</b></span></a>
-    <div class="top-actions">
-      <div class="contact-wrap">
-        <button type="button" class="btn btn-alt btn-sm" id="contact-btn" aria-expanded="false" aria-controls="contact-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M3.5 6l8.5 7 8.5-7"/></svg>Contact</button>
-        <div class="contact-box" id="contact-box" role="dialog" aria-label="Contact" hidden>
-          <p>Questions, bugs or ideas? Write to us:</p>
-          <code class="contact-mail">raidertraiders@gmail.com</code>
-          <button type="button" class="btn btn-main btn-sm btn-copy" data-copy="raidertraiders@gmail.com" data-done="Address copied &#10003;">Copy address</button>
+<body data-amo-url="" data-android-url="">
+<div class="mesh"><i></i><i></i><i></i></div>
+<div class="grain"></div>
+<div class="cglow" id="cglow"></div>
+<div class="progress" id="prog"></div>
+
+<nav class="top" id="nav"><div class="in">
+  <a class="brand" href="./"><img src="img/icon-128.png" alt=""><span>Arc<b>Trader</b></span></a>
+  <div class="links"><a href="#live">Live</a><a href="#check">Price check</a><a href="#promise">Free</a><a href="#start">Get started</a><a href="#faq">FAQ</a></div>
+  <div class="sp-m" style="position:relative">
+    <button type="button" class="pill pill-ghost pill-sm" data-contact="cbox" aria-expanded="false" aria-controls="cbox">Contact</button>
+    <div class="cbox" id="cbox" role="dialog" aria-label="Contact" hidden><span>Questions, bugs or ideas? Write to us:</span><code class="contact-mail">raidertraiders@gmail.com</code><button type="button" data-copy="raidertraiders@gmail.com">Copy address</button></div>
+  </div>
+  <a class="pill pill-gold pill-sm" href="#start">Get it free</a>
+</div></nav>
+
+<section class="hero" data-scrub id="hero">
+  <div class="hstage" id="hstage">
+    <div class="hcopy" id="hcopy">
+      <span class="k"><i></i>Free add-on for MetaForge</span>
+      <h1 id="h1"><span class="w">Every</span> <span class="w">piece</span> <span class="w">of</span> <span class="w">the</span> <span class="w">market.</span> <span class="w"><span class="grad">Together.</span></span></h1>
+      <div class="hcta"><a class="pill pill-gold mag" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img src="img/chrome.svg" alt="" width="22" height="22">Add to Chrome</a>
+        <!-- Firefox: paste the addons.mozilla.org link into data-amo-url (on <body>) and every Firefox button goes live. Empty = "soon". -->
+        <a class="pill pill-ghost mag ff-btn" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img src="img/firefox.svg" alt="" width="22" height="22"><span class="ff-label">Add to Firefox</span></a><button type="button" class="pill pill-ghost mag" data-video data-goatcounter-click="watch-video" data-goatcounter-title="Watch video button">&#9654; Watch</button></div>
+      <span class="note">Unofficial &middot; works with your free MetaForge account &middot; <span id="and-note">Android phones soon</span></span>
+    </div>
+    <div class="scene" id="scene">
+      <div class="floor"></div>
+      <div class="board"><div class="sheen"></div></div>
+      <div class="pc side" data-f="-380,-60,180,-18,24"><div class="sb"><img src="img/icon-128.png" alt=""><span>Arc<b>Trader</b></span></div><div class="g">MARKET</div><a class="on" style="--c:#a78bfa">Live Market</a><a style="--c:#a78bfa">Trade Chat</a><a style="--c:#a78bfa">Price Trends</a><div class="g">OPPORTUNITIES</div><a style="--c:#3FC57A">Best Deals</a><a style="--c:#3FC57A">Sniper</a><a style="--c:#3FC57A">Sell to Buyers</a><div class="g">ACCOUNT</div><a style="--c:#22d3ee">Inventory</a></div>
+      <div class="pc kp" style="left:222px" data-f="-220,-110,260,14,-10"><span>Window</span><b>Last 2h</b></div>
+      <div class="pc kp" style="left:416px" data-f="150,110,160,-10,8"><span>Good deals</span><b style="color:var(--green)">13</b></div>
+      <div class="pc kp" style="left:610px" data-f="300,-120,220,12,-14"><span>Peak hours (5d)</span><b>19:00&ndash;19:59</b></div>
+      <div class="pc kp" style="left:804px" data-f="460,-60,120,-16,10"><span>Listings</span><b>169</b></div>
+      <div class="pc lr first" style="top:120px" data-f="-260,140,320,20,-6"><i class="flash"></i><img src="img/tiles/wolfpack-bp.png" alt=""><div><b>Wolfpack Blueprint</b><small>Sell &middot; Trader 4</small></div><div class="p">95<small>median 150</small></div><span class="tag good">GOOD BUY</span></div>
+      <div class="pc lr" style="top:204px" data-f="300,120,200,-14,8"><img src="img/tiles/equalizer-bp.png" alt=""><div><b>Equalizer Blueprint</b><small>Sell &middot; Trader 24</small></div><div class="p">180<small>median 100</small></div><span class="tag bad">BAD BUY</span></div>
+      <div class="pc lr" style="top:288px" data-f="-120,260,150,16,-12"><img src="img/tiles/bettina-iv.png" alt=""><div><b>Bettina IV</b><small>Sell &middot; Trader 7</small></div><div class="p">130<small>median 200</small></div><span class="tag good">GOOD BUY</span></div>
+      <div class="pc lr" style="top:372px" data-f="200,300,260,-18,14"><img src="img/tiles/herbal-bandage.png" alt=""><div><b>Herbal Bandage</b><small>Sell &middot; Trader 18</small></div><div class="p">500<small>median 8</small></div><span class="tag unr">UNREALISTIC</span></div>
+      <div class="pc lr" style="top:456px" data-f="-340,320,100,12,10"><img src="img/tiles/jupiter.png" alt=""><div><b>Jupiter</b><small>Sell &middot; Trader 33</small></div><div class="p">1035<small>seeds</small></div><span class="tag fair">FAIR</span></div>
+      <div class="pc toast" style="left:690px;top:430px" data-f="380,180,380,-12,-20"><img src="img/tiles/jupiter.png" alt=""><div><b>Sniper: Jupiter for 520</b><span>46% under market</span></div></div>
+      <div class="pc chip" style="left:560px;top:96px" data-f="160,40,460,8,18">&minus;37% vs median</div>
+    </div>
+    <div class="scue" id="scue">SCROLL<i></i></div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="rtrack" id="rt1"></div><div class="rtrack rev" id="rt2"></div></div>
+
+<section class="act" data-scrub id="check">
+  <div class="astage">
+    <div class="awash" id="awash"></div>
+    <div class="ahead"><h2>Good buy or bad buy?</h2><p class="sub">ArcTrader tells you before you pay.</p></div>
+    <div class="vcard">
+      <div class="stamp good" id="stamp">GOOD BUY</div>
+      <div class="vtop"><img id="vimg" src="img/tiles/wolfpack-bp.png" alt=""><div><b id="vname">Wolfpack Blueprint</b><small id="vsell">Sell listing &middot; Trader 4</small></div><div class="vprice"><span id="vp">95</span><small>seeds</small></div></div>
+      <div class="scale"><div class="med"><span id="vmed">median 150</span></div><div class="pin" id="pin"></div></div>
+      <div class="slab"><span>cheaper</span><span>pricier</span></div>
+      <div class="vnote" id="vnote">37% under the 5-day median. Grab it.</div>
+    </div>
+    <div class="vdots"><i><b id="d0"></b></i><i><b id="d1"></b></i><i><b id="d2"></b></i></div>
+  </div>
+</section>
+
+<section class="bento-sec wrap" id="live">
+  <div class="bhead"><h2 class="rv">Live. Right now.</h2><p class="sub rv">Every tile below is what ArcTrader shows you, as it happens.</p></div>
+  <div class="bento">
+    <div class="t w2 h2 rv" style="--c:var(--violet)"><span class="lb">Live Market</span><h3>New listings slide in on their own.</h3><div class="mfeed" id="mfeed"></div></div>
+    <div class="t w2 rv" style="--c:var(--red)"><span class="lb">Sniper</span><h3>It watches. You get the ping.</h3><div class="mnot"><img src="img/tiles/jupiter.png" alt=""><div><b>Watched item found: Jupiter</b><span>Trader 5 &middot; 520 seeds &middot; 46% under market</span></div></div></div>
+    <div class="t rv" style="--c:var(--green)"><span class="lb">Price check</span><h3>Wolfpack Blueprint</h3><div class="pcheck"><div class="n">95<small>seeds</small></div><div class="bar"><i></i><u></u></div><div class="tg"><span class="tag good">GOOD BUY</span><span>median 150</span></div></div></div>
+    <div class="t rv" style="--c:var(--gold)"><span class="lb">Peak hours</span><h3>Trade when it's busy.</h3><div class="bars" id="bars"></div><div class="peak" style="margin-top:12px;font-size:30px">19:00&ndash;19:59<small>busiest hour, last 5 days (CET)</small></div></div>
+    <div class="t w2 rv" style="--c:var(--cyan)"><span class="lb">Inventory</span><h3>Quest items and recycle values, in your stash.</h3><div class="timg"><img src="img/features/inventory.jpg" alt=""></div></div>
+    <div class="t w2 rv" style="--c:var(--gold)"><span class="lb">Price trends</span><h3>Know when to buy.</h3>
+      <div class="trend">
+        <div class="tnums">
+          <div><span class="dot" style="--d:var(--green)"></span>Sell listings<b>196 &rarr; 131</b><em>&minus;33% since Sep 10</em></div>
+          <div><span class="dot" style="--d:var(--red)"></span>Buy offers<b>160 &rarr; 108</b><em>&minus;33% since Sep 10</em></div>
         </div>
-      </div>
-      <a class="btn btn-alt btn-sm" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="addon-badge"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M10 3.5a2 2 0 0 1 4 0V5h4a1 1 0 0 1 1 1v4h-1.5a2 2 0 0 0 0 4H19v4a1 1 0 0 1-1 1h-4v-1.5a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-4h1.5a2 2 0 0 0 0-4H5V6a1 1 0 0 1 1-1h4z"/></svg>Browser add-on for Chrome &amp; Firefox</div>
-      <a class="and-chip" href="#android" data-goatcounter-click="android-hero-chip" data-goatcounter-title="Android chip in hero"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span class="and-chip-text">New: now on Android phones</span></a>
-      <div class="kicker" style="color:var(--gold);margin-top:14px">ARC Raiders &times; MetaForge</div>
-      <h1>Your trading desk for the <span>MetaForge Marketplace.</span></h1>
-      <p class="lead">ArcTrader is a free browser add-on that puts the whole MetaForge market on one screen: live prices, real deals, sniper alerts and trade chat. It works with your MetaForge account.</p>
-      <div class="cta cta-steps">
-        <div class="step-cta">
-          <div class="step-no"><i>1</i>Free MetaForge account</div>
-          <a class="btn btn-mf" href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge" data-goatcounter-title="Register on MetaForge button" title="Opens metaforge.app. Click Login, then Register. MetaForge accounts are free."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM19 8v6M22 11h-6"/></svg>Register on MetaForge<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="tchart">
+          <svg class="spark2" viewBox="-30 -8 340 155">
+            <g class="ax"><line x1="0" x2="300" y1="8.2" y2="8.2"/><text x="-6" y="12.2">200</text><line x1="0" x2="300" y1="59.5" y2="59.5"/><text x="-6" y="63.5">150</text><line x1="0" x2="300" y1="110.8" y2="110.8"/><text x="-6" y="114.8">100</text>
+            <text x="0" y="140" text-anchor="start">Sep 10</text><text x="100" y="140">Oct</text><text x="200" y="140">Nov</text><text x="300" y="140" text-anchor="end">Dec 8</text></g>
+            <path pathLength="1" class="l g" d="M0.0,12.3 L7.5,10.3 L15.0,12.3 L22.5,11.3 L30.0,17.4 L37.5,26.7 L45.0,32.8 L52.5,39.0 L60.0,40.0 L67.5,44.1 L75.0,47.2 L82.5,48.2 L90.0,49.2 L97.5,53.3 L105.0,59.5 L112.5,64.6 L120.0,68.7 L127.5,65.6 L135.0,61.5 L142.5,63.6 L150.0,66.7 L157.5,68.7 L165.0,73.8 L172.5,71.8 L180.0,75.9 L187.5,72.8 L195.0,79.0 L202.5,83.1 L210.0,85.1 L217.5,81.0 L225.0,83.1 L232.5,77.9 L240.0,74.9 L247.5,73.8 L255.0,72.8 L262.5,74.9 L270.0,71.8 L277.5,72.8 L285.0,77.9 L292.5,81.0 L300.0,79.0"/><path pathLength="1" class="l r" d="M0.0,49.2 L6.7,44.1 L13.3,46.2 L20.0,54.4 L26.7,53.3 L33.3,60.5 L40.0,64.6 L46.7,68.7 L53.3,74.9 L60.0,69.7 L66.7,77.9 L73.3,79.0 L80.0,76.9 L86.7,80.0 L93.3,81.0 L100.0,79.0 L106.7,80.0 L113.3,88.2 L120.0,86.2 L126.7,92.3 L133.3,91.3 L140.0,89.2 L146.7,87.2 L153.3,93.3 L160.0,94.4 L166.7,92.3 L173.3,96.4 L180.0,99.5 L186.7,98.5 L193.3,102.6 L200.0,97.4 L206.7,104.6 L213.3,109.7 L220.0,104.6 L226.7,106.7 L233.3,100.5 L240.0,102.6 L246.7,99.5 L253.3,100.5 L260.0,98.5 L266.7,96.4 L273.3,103.6 L280.0,106.7 L286.7,104.6 L293.3,106.7 L300.0,102.6"/>
+            <circle cx="300" cy="79.0" r="4" fill="#3FC57A"/><circle cx="300" cy="102.6" r="4" fill="#ef6050"/>
+          </svg>
         </div>
-        <div class="step-arrow" aria-hidden="true">&rarr;</div>
-        <div class="step-cta s2">
-          <div class="step-no"><i>2</i>Add the ArcTrader add-on</div>
-          <div class="step-row">
-            <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome</a>
-            <!-- Firefox: paste the addons.mozilla.org link into data-amo-url and the button goes live. Leave it empty to show "Coming soon". -->
-            <a class="btn btn-alt btn-ff" id="firefox-btn" data-amo-url="" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="ff-label">Add to Firefox</span></a>
-          </div>
-        </div>
-      </div>
-      <p class="mf-hint">Already on MetaForge? Skip step 1. On metaforge.app, sign-up is under Login &rarr; Register. ArcTrader is unofficial and not affiliated with MetaForge.</p>
-      <div class="ticks"><span><b>&#9679;</b>Free</span><span><b>&#9679;</b>No ads</span><span><b>&#9679;</b>No tracking</span></div>
-    </div>
-    <div class="hero-video">
-      <div class="video-frame">
-        <button type="button" class="sound-btn" id="sound-btn" aria-label="Turn sound on">&#128266; Sound on</button>
-        <video id="promo-video" src="video/arctrader-promo.mp4" poster="video/poster.jpg" width="1920" height="1080" autoplay loop playsinline controls preload="metadata" aria-label="ArcTrader in one minute: live market, trade chat, deals and price checks, sniper alerts, inventory, sell to buyers and price trends">
-          <img src="img/1-live-market.jpg" alt="ArcTrader live market: ARC Raiders listings from MetaForge with deal ratings" width="1280" height="800">
-        </video>
-      </div>
-    </div>
-  </section>
+      </div></div>
+    <div class="t w2 rv" id="android" style="--c:#3DDC84"><span class="lb" id="and-lb">Android &middot; coming soon</span><div class="tphone"><div><h3>Trading from the couch?</h3><p class="tp">Console on, PC off? No problem. ArcTrader <span id="and-verb">is coming</span> to Firefox on your Android phone, so the deals come with you.</p><span class="soon" id="and-soon">On its way</span><a class="pill pill-ghost pill-sm and-btn" id="android-btn" hidden data-goatcounter-click="add-to-firefox-android" data-goatcounter-title="Get it for Android button"><img src="img/firefox.svg" alt="" width="22" height="22">Firefox for Android</a></div><div class="ph"><img src="img/phone/market.jpg" alt=""></div></div></div>
+    <div class="t w2 rv" style="--c:var(--blue)"><span class="lb">Trade Chat</span><h3>Close the deal next to the market.</h3><div class="timg"><img src="img/features/chat.jpg" alt=""></div></div>
+    <div class="t w2 rv" style="--c:var(--green)"><span class="lb">Best Deals</span><h3>The best-priced listings, sorted for you.</h3><div class="timg"><img src="img/features/deals.jpg" alt=""></div></div>
+    <div class="t w2 rv" style="--c:var(--green)"><span class="lb">Sell to Buyers</span><h3>Buyers paying above the market for your items.</h3><div class="timg"><img src="img/features/stb.jpg" alt=""></div></div>
+  </div>
+</section>
 
-  
-  <section class="block" id="android">
-    <div class="center">
-      <div class="kicker" style="color:#3DDC84"><span id="and-kicker">New</span> &middot; Android</div>
-      <h2>Your market, in your pocket.</h2>
-      <p class="lead" style="margin:18px auto 0;max-width:620px">Playing on a console? Keep ArcTrader on your Android phone next to the controller.</p>
+<section class="promise2" data-scrub id="promise">
+  <div class="pstage">
+    <div>
+      <div class="pwords" id="pw"><div><span></span>Free.</div><div><span></span>No ads.</div><div><span></span>No tracking.</div></div>
+      <p class="sub" id="pp">ArcTrader works with your own MetaForge login and collects nothing about you. A coffee now and then keeps it going.</p>
     </div>
-    <div class="and-card">
-      <ul class="and-feats">
-        <li><b>Live market</b><span>Every listing as an easy list, with good and bad buys marked.</span></li>
-        <li><b>Your stash</b><span>Quest items and recycle values, in the game's own grid.</span></li>
-        <li><b>Trade chat</b><span>Answer buyers and lock in the trade between raids.</span></li>
-      </ul>
-      <div class="and-stage">
-        <div class="phone" id="and-phone">
-          <img class="on" src="img/phone/market.jpg" alt="ArcTrader on Android: live market">
-          <img src="img/phone/deals.jpg" alt="ArcTrader on Android: best deals" loading="lazy">
-          <img src="img/phone/stash.jpg" alt="ArcTrader on Android: stash" loading="lazy">
-          <img src="img/phone/chat.jpg" alt="ArcTrader on Android: trade chat" loading="lazy">
-        </div>
-        <div class="and-dots" id="and-dots"><button class="on">Market</button><button>Deals</button><button>Stash</button><button>Chat</button></div>
-      </div>
-      <div class="and-get">
-        <!-- Android: paste the addons.mozilla.org link into data-android-url once the Android version (1.0.8) is approved. Empty = "Coming soon". -->
-        <a class="btn btn-and" id="android-btn" data-android-url="" data-goatcounter-click="add-to-firefox-android" data-goatcounter-title="Get it for Android button"><img class="logo" src="img/firefox.svg" alt="" width="24" height="24"><span class="and-label">Get it on Firefox for Android</span></a>
-        <div class="qr" id="and-qr"><img src="img/phone/qr.svg" alt="QR code to this page"><p><b>On your computer?</b>Scan this with your Android phone.</p></div>
-        <p class="ios-note">On iPhone? It also runs in the Orion browser (beta).</p>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block" id="features">
-    <div class="center">
-      <div class="kicker" style="color:var(--blue)">Take the tour</div>
-      <h2>Pick a feature.</h2>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Features">
-      <button class="tab" role="tab" id="t-live" aria-controls="p-live" aria-selected="true" style="--c:#EBB33A">Live market</button>
-      <button class="tab" role="tab" id="t-deals" aria-controls="p-deals" aria-selected="false" style="--c:#3FC57A">Deals &amp; flags</button>
-      <button class="tab" role="tab" id="t-sniper" aria-controls="p-sniper" aria-selected="false" style="--c:#ef6050">Sniper</button>
-      <button class="tab" role="tab" id="t-chat" aria-controls="p-chat" aria-selected="false" style="--c:#3BA7E8">Trade chat</button>
-      <button class="tab" role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false" style="--c:#3BA7E8">Inventory</button>
-      <button class="tab" role="tab" id="t-stb" aria-controls="p-stb" aria-selected="false" style="--c:#3FC57A">Sell to buyers</button>
-      <button class="tab" role="tab" id="t-trends" aria-controls="p-trends" aria-selected="false" style="--c:#EBB33A">Price trends</button>
-    </div>
+<section class="steps wrap" id="start">
+  <h2 class="rv" style="text-align:center">Ready in a minute.</h2>
+  <div class="sline">
+    <div class="s rv" style="--c:var(--blue)"><span class="num">1</span><i>1</i><h3>Free MetaForge account</h3><p>Already have one? Skip it. <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-steps" data-goatcounter-title="Register on MetaForge (steps)">Register free &#8599;</a></p></div>
+    <div class="s rv" style="--c:var(--violet)"><span class="num">2</span><i>2</i><h3>Add ArcTrader</h3><p>One click from the store.</p><div class="stores"><a href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome-steps" data-goatcounter-title="Chrome Web Store (steps)"><img src="img/chrome.svg" alt="" width="20" height="20">Chrome Web Store &#8599;</a><a class="ff-btn" data-goatcounter-click="add-to-firefox-steps" data-goatcounter-title="Firefox Add-ons (steps)"><img src="img/firefox.svg" alt="" width="20" height="20"><span class="ff-label">Firefox Add-ons &#8599;</span></a></div></div>
+    <div class="s rv" style="--c:var(--gold)"><span class="num">3</span><i>3</i><h3>Trade smarter</h3><p>Good deals light up on their own.</p></div>
+  </div>
+</section>
 
-    <div class="panel" role="tabpanel" id="p-live" aria-labelledby="t-live" style="--c:#EBB33A">
-      <div class="panel-shot"><img src="img/features/live.jpg" alt="Live Market: every MetaForge listing with its median price and deal rating" width="1600" height="1000"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Live market</div><h3>Every MetaForge listing, live.</h3>
-        <ul><li>One fast table that refreshes on its own every few seconds.</li><li>Each price next to what the item sold for over the last day and the last five days.</li><li>A green dot shows who is online to trade right now.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-deals" aria-labelledby="t-deals" style="--c:#3FC57A">
-      <div class="panel-shot"><img src="img/features/deals.jpg" alt="Best Deals ranked under the median, with an unrealistic price flagged" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Deals &amp; flags</div><h3>Real deals. Fake prices flagged.</h3>
-        <ul><li>Good buy or bad buy: every listing is compared to the 5-day median.</li><li>Unrealistic prices are flagged and left out of medians and deals.</li><li>Vendor flips: items listed for less than the in-game vendor pays.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-sniper" aria-labelledby="t-sniper" style="--c:#ef6050">
-      <div class="panel-shot"><img src="img/features/sniper.jpg" alt="Sniper alert: a watched item found well under the market price" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Sniper alerts</div><h3>It watches. You get the ping.</h3>
-        <ul><li>Pick the items you're hunting for.</li><li>A sound and a pop-up the moment a cheap one is listed.</li><li>Open the trade straight from the alert.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-chat" aria-labelledby="t-chat" style="--c:#3BA7E8">
-      <div class="panel-shot"><img src="img/features/chat.jpg" alt="Trade Chat: both traders locked in and the Embark ID shown" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Trade chat</div><h3>Deal it out next to the market.</h3>
-        <ul><li>Your MetaForge messages, live, with sound alerts.</li><li>See when you and the other trader have locked in.</li><li>Their Embark ID shows up once both sides lock in.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-inv" aria-labelledby="t-inv" style="--c:#3BA7E8">
-      <div class="panel-shot"><img src="img/features/inventory.jpg" alt="Inventory with quest items marked and the sell or recycle calculator" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Inventory</div><h3>Your stash, sorted out.</h3>
-        <ul><li>Quest items are marked, so you keep what you still need.</li><li>Sell it or recycle it? Market and vendor value of every part, side by side.</li><li>List an item on MetaForge in a click.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-stb" aria-labelledby="t-stb" style="--c:#3FC57A">
-      <div class="panel-shot"><img src="img/features/stb.jpg" alt="Sell to Buyers: buy requests paying more than the median for items you own" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Sell to buyers</div><h3>Buyers paying more than the market.</h3>
-        <ul><li>Buy requests for items you already own.</li><li>Best extra profit first.</li><li>Updates with every market refresh.</li></ul></div>
-    </div>
-    <div class="panel" role="tabpanel" id="p-trends" aria-labelledby="t-trends" style="--c:#EBB33A">
-      <div class="panel-shot"><img src="img/features/trends.jpg" alt="Price history chart with sell and buy prices" width="1600" height="1000" loading="lazy"></div>
-      <div class="panel-text"><div class="kicker"><i></i>Price trends</div><h3>Know when to buy.</h3>
-        <ul><li>Charts from one day to three months for every item.</li><li>Sell and buy prices on one chart.</li><li>See what time of day most listings go up.</li></ul></div>
-    </div>
-
-    <div class="also"><span>Profit tracker</span><span>My listings</span><span>Trade calculators</span><span>Dark &amp; light theme</span><span>New items show up on their own</span></div>
-  </section>
-
-  <section class="block">
-    <h2 class="center">Up and running in a minute.</h2>
-    <div class="steps">
-      <div class="step"><div class="mono">01</div><h3>Add the browser add-on</h3><p>One click from the Chrome Web Store. Firefox is on its way.</p></div>
-      <div class="step"><div class="mono">02</div><h3>Stay logged in to MetaForge</h3><p>Browsing works right away. Your account unlocks inventory, listings and chat. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-steps" data-goatcounter-title="Register on MetaForge (steps)">Register free on MetaForge</a>.</p></div>
-      <div class="step"><div class="mono">03</div><h3>Trade smarter</h3><p>Click the ArcTrader icon and the whole market is on one screen.</p></div>
-    </div>
-  </section>
-
-  <section class="block" id="faq">
-    <h2 class="center">FAQ</h2>
-    <div class="faq">
+<section class="faqs wrap" id="faq">
+  <h2 class="rv" style="text-align:center">Questions.</h2>
+  <div class="faq">
       <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
       <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're logged in to. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">Registering on MetaForge</a> is free (Login, then Register on their site). ArcTrader itself has no account. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
-      <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox button at the top will switch on as soon as it's out.</p></details>
+      <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox buttons on this page will switch on as soon as it's out.</p></details>
       <details><summary>Does it work on my phone?</summary><p id="android-faq">On Android, <span id="and-faq-yes">yes</span>: install Firefox from Google Play, then add ArcTrader from Firefox Add-ons. It has its own phone layout with a bottom menu. On iPhone, extensions don't run in Safari, Chrome or Firefox, but ArcTrader works in the Orion browser (beta).</p></details>
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
     </div>
-  </section>
+</section>
 
-  <section class="final">
-    <img src="img/icon-128.png" alt="" width="64" height="64">
-    <h2>Ready for your next trade?</h2>
-    <div class="cta">
-      <a class="btn btn-main" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome-bottom" data-goatcounter-title="Add to Chrome (bottom)"><img class="logo" src="img/chrome.svg" alt="" width="24" height="24">Add to Chrome, it's free</a>
-      <a class="btn btn-alt" href="https://www.donably.com/superbe">&#9749; Support me with a coffee</a>
-      <button type="button" class="btn btn-alt btn-copy" data-copy="raidertraiders@gmail.com" data-done="Address copied &#10003;" title="Copies raidertraiders@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z M3.5 6l8.5 7 8.5-7"/></svg>Contact: copy e-mail</button>
-    </div>
-    <p class="final-mail">raidertraiders@gmail.com</p>
-  </section>
+<section class="final rv">
+  <div class="orbit"><i></i><i></i><img src="img/icon-128.png" alt=""></div>
+  <h2>Your next trade<br>starts here.</h2>
+  <p class="sub">Free, in your browser, in a minute.</p>
+  <div class="hcta" style="opacity:1;transform:none"><a class="pill pill-gold mag" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome-bottom" data-goatcounter-title="Add to Chrome (bottom)"><img src="img/chrome.svg" alt="" width="22" height="22">Add to Chrome</a><a class="pill pill-ghost mag ff-btn" data-goatcounter-click="add-to-firefox-bottom" data-goatcounter-title="Add to Firefox (bottom)"><img src="img/firefox.svg" alt="" width="22" height="22"><span class="ff-label">Add to Firefox</span></a></div>
+  <p class="coffee"><a href="https://www.donably.com/superbe">&#9749; Support ArcTrader with a coffee</a></p>
+</section>
+<footer class="fine"><img src="img/icon-128.png" alt="" width="24" height="24"><span>ArcTrader is an unofficial fan tool, not made by or affiliated with MetaForge or Embark Studios. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners. &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy" data-copy="raidertraiders@gmail.com">Copy</button></span></footer>
 
-  <footer>
-    <img src="img/icon-128.png" alt="" width="28" height="28">
-    <span>ArcTrader is an unofficial fan tool. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners.
-    &middot; <a href="privacy-policy.html">Privacy policy</a>
-    &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy btn-copy" data-copy="raidertraiders@gmail.com">Copy</button></span>
-  </footer>
-</div>
-</div>
+<div class="vmodal" id="vmodal" role="dialog" aria-label="Video" hidden><button type="button" class="pill pill-ghost pill-sm vclose">Close &times;</button><video src="video/arctrader-promo.mp4" poster="video/poster.jpg" controls playsinline preload="none" aria-label="ArcTrader in one minute"></video></div>
+
 <script>
+// Shared bits for the landing prototypes: contact popup, video modal, scroll progress.
 (function () {
-  // Sound is on by default at 30%. Browsers may refuse to autoplay with sound until the visitor
-  // interacts with the page; then the video plays muted and sound switches on only when the visitor clicks
-  // the video itself or the sound button (not on clicks anywhere else on the page).
-  var VOL = 0.3, v = document.getElementById("promo-video"), sb = document.getElementById("sound-btn");
-  if (v && sb) {
-    var userOff = false, lastToggle = 0;
-    function label() {
-      sb.innerHTML = v.muted ? (userOff ? "&#128263; Sound off" : "&#128266; Click for sound") : "&#128266; Sound on";
-      sb.classList.toggle("nudge", v.muted && !userOff);
-      sb.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
-    }
-    function unlock() {
-      lastToggle = Date.now(); // a click on the video turns sound on, not pause
-      v.removeEventListener("pointerdown", unlock);
-      if (!userOff && v.muted) { v.muted = false; v.volume = VOL; v.play().catch(function () {}); }
-    }
-    v.volume = VOL;
-    v.muted = false;
-    var pr = v.play();
-    if (pr && pr.catch) pr.catch(function () {
-      v.muted = true; v.play().catch(function () {});
-      v.addEventListener("pointerdown", unlock);
+  // Contact popup with copyable address
+  document.querySelectorAll('[data-contact]').forEach(function (btn) {
+    var box = document.getElementById(btn.getAttribute('data-contact'));
+    btn.addEventListener('click', function (e) { e.stopPropagation(); box.hidden = !box.hidden; btn.setAttribute('aria-expanded', String(!box.hidden)); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
+    document.addEventListener('click', function (e) { if (!box.contains(e.target)) box.hidden = true; });
+  });
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard && navigator.clipboard.writeText(b.getAttribute('data-copy'));
+      if (b._t) return; var t = b.textContent; b.textContent = 'Copied \u2713'; b._t = setTimeout(function () { b.textContent = t; b._t = null; }, 1600);
     });
-    // Keep presses on the sound button away from the video, so the player never reads them as play/pause.
-    ["pointerdown", "mousedown", "pointerup", "mouseup", "touchstart", "touchend", "dblclick"].forEach(function (t) {
-      sb.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+  });
+  // Video modal
+  var modal = document.getElementById('vmodal');
+  if (modal) {
+    var v = modal.querySelector('video');
+    document.querySelectorAll('[data-video]').forEach(function (b) {
+      b.addEventListener('click', function () { modal.hidden = false; v.currentTime = 0; v.muted = false; v.volume = .3; v.play(); });
     });
-    sb.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      lastToggle = Date.now();
-      userOff = !v.muted;
-      if (!userOff) v.removeEventListener("pointerdown", unlock);
-      v.muted = userOff; v.volume = VOL;
-      if (v.paused) v.play().catch(function () {});
+    modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.vclose')) { modal.hidden = true; v.pause(); }
     });
-    // Safety net: if the video still pauses right after a sound-button press, resume it.
-    v.addEventListener("pause", function () {
-      if (Date.now() - lastToggle < 600) v.play().catch(function () {});
-    });
-    v.addEventListener("volumechange", label);
-    label();
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) { modal.hidden = true; v.pause(); } });
   }
+  // Scroll progress: elements with [data-scrub] get --p (0..1) while their sticky parent scrolls past.
+  var scrubs = [].slice.call(document.querySelectorAll('[data-scrub]'));
+  function tick() {
+    var vh = innerHeight;
+    scrubs.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var total = r.height - vh;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      el.style.setProperty('--p', p.toFixed(4));
+      if (el._onp) el._onp(p);
+    });
+  }
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  window.__tick = tick;
+  requestAnimationFrame(tick);
+  // Reveal on view
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); }); }, { threshold: .2 });
+  document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script>
 (function () {
-  // Block copying page text, except the e-mail address (and the Copy buttons, which write to the clipboard themselves).
+  // Store switches live on <body>: data-amo-url (Firefox) and data-android-url (Firefox for Android).
+  var amo = (document.body.getAttribute("data-amo-url") || "").trim();
+  var andUrl = (document.body.getAttribute("data-android-url") || "").trim();
+  document.querySelectorAll(".ff-btn").forEach(function (a) {
+    if (amo) { a.href = amo; return; }
+    a.classList.add("is-soon");
+    a.setAttribute("aria-disabled", "true");
+    a.setAttribute("data-goatcounter-click", "firefox-coming-soon");
+    a.title = "The Firefox version is coming soon";
+    var l = a.querySelector(".ff-label");
+    l.innerHTML = l.textContent.indexOf("Add-ons") >= 0 ? 'Firefox Add-ons <small>soon</small>' : 'Firefox <small>soon</small>';
+  });
+  if (amo) document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
+  if (andUrl) {
+    var b = document.getElementById("android-btn");
+    b.href = andUrl; b.hidden = false;
+    document.getElementById("and-soon").hidden = true;
+    document.getElementById("and-lb").textContent = "Android \u00b7 new";
+    document.getElementById("and-verb").textContent = "now runs";
+    document.getElementById("and-note").textContent = "now on Android phones";
+  } else {
+    document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
+  }
+  // Block copying page text, except the e-mail address (the Copy buttons write to the clipboard themselves).
   document.addEventListener("copy", function (e) {
     var sel = window.getSelection(), node = sel && sel.anchorNode;
     var el = node && (node.nodeType === 1 ? node : node.parentElement);
@@ -468,100 +619,107 @@
 })();
 </script>
 <script>
-(function () {
-  var ff = document.getElementById("firefox-btn");
-  var amo = (ff.getAttribute("data-amo-url") || "").trim();
-  if (amo) {
-    ff.href = amo;
-    document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
-  } else {
-    ff.classList.add("is-soon");
-    ff.setAttribute("data-goatcounter-click", "firefox-coming-soon");
-    ff.setAttribute("aria-disabled", "true");
-    ff.title = "The Firefox version is coming soon";
-    ff.querySelector(".ff-label").innerHTML = 'Firefox <span class="soon">Coming soon</span>';
-  }
-  var btn = document.getElementById("contact-btn");
-  var box = document.getElementById("contact-box");
-  function setOpen(open) { box.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
-  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(box.hidden); });
-  document.addEventListener("click", function (e) { if (!box.hidden && !box.contains(e.target)) setOpen(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) { setOpen(false); btn.focus(); } });
-  document.querySelectorAll(".btn-copy").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var text = b.getAttribute("data-copy");
-      var done = function () {
-        if (b._t) return;
-        var old = b.innerHTML;
-        b.textContent = b.getAttribute("data-done") || "Copied!";
-        b.classList.add("is-done");
-        b._t = setTimeout(function () { b.innerHTML = old; b.classList.remove("is-done"); b._t = null; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (e) {}
-        ta.remove();
-      }
-    });
-  });
-})();
-</script>
-<script>
-(function () {
-  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab, p = document.getElementById(t.getAttribute("aria-controls"));
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      p.hidden = !on;
-      if (on) { p.classList.remove("show"); void p.offsetWidth; p.classList.add("show"); }
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { select(t); });
-    t.addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
-    });
-  });
-  select(tabs[0]);
-})();
-</script>
+{
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fine = matchMedia('(pointer:fine)').matches;
+  const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t;
+  const ease = t => 1 - Math.pow(1 - clamp(t), 3);
+  const seg = (p, a, b) => ease((p - a) / (b - a));
+  const h1w = [...document.querySelectorAll('#h1 .w')];
+  h1w.forEach((w, i) => w.style.transitionDelay = (.15 + i * .09) + 's');
 
-<script>
-(function () {
-  var imgs = [].slice.call(document.querySelectorAll("#and-phone img")), dots = [].slice.call(document.querySelectorAll("#and-dots button")), i = 0, t;
-  function show(n) { i = n; imgs.forEach(function (im, k) { im.classList.toggle("on", k === n); }); dots.forEach(function (d, k) { d.classList.toggle("on", k === n); }); }
-  function auto() { clearInterval(t); t = setInterval(function () { show((i + 1) % imgs.length); }, 3200); }
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); auto(); }); });
-  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) auto();
-})();
-</script>
-<script>
-(function () {
-  // Android: live once data-android-url holds the addons.mozilla.org link.
-  var a = document.getElementById("android-btn");
-  var url = (a.getAttribute("data-android-url") || "").trim();
-  if (url) {
-    a.href = url;
-  } else {
-    a.classList.add("is-soon");
-    a.setAttribute("aria-disabled", "true");
-    a.setAttribute("data-goatcounter-click", "android-coming-soon");
-    a.title = "The Android version is coming soon";
-    a.querySelector(".and-label").innerHTML = 'Firefox for Android <span class="soon">Coming soon</span>';
-    document.querySelector(".and-chip-text").textContent = "Coming soon: Android phones";
-    document.getElementById("and-kicker").textContent = "Coming soon";
-    document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
-    document.getElementById("and-qr").hidden = true;
+  // ---------- Hero: intro from depth, then scroll assembles the app ----------
+  const scene = $('scene'), pcs = [...scene.querySelectorAll('.pc')].map((el, i) => ({ el, i, f: el.dataset.f.split(',').map(Number) }));
+  let P = reduce ? 1 : 0, mx = 0, my = 0, intro = reduce ? 1 : 0, t0 = 0;
+  const fit = () => Math.min(1, (innerWidth - 32) / 1000);
+  let S = fit(); addEventListener('resize', () => { S = fit(); draw(); });
+  const draw = () => {
+    const a = seg(P, .05, .72), k = 1 - a;
+    pcs.forEach(({ el, i, f }) => {
+      const [x, y, z, rx, ry] = f, d = z / 300;
+      const it = reduce ? 1 : ease((intro * 1600 - i * 70) / 1100);  // staggered arrival
+      const far = 1 + (1 - it) * 1.6;
+      el.style.transform = `translate3d(${(k * x + k * mx * 46 * d) * far}px, ${(k * y + k * my * 34 * d) * far}px, ${k * z * far - (1 - it) * 900}px) rotateX(${k * rx * far}deg) rotateY(${k * ry * far}deg)`;
+      el.style.opacity = it;
+    });
+    const bo = seg(P, .55, .82);
+    scene.style.setProperty('--bo', bo.toFixed(3));
+    scene.classList.toggle('alive', P > .86);
+    const lift = seg(P, .3, .9);
+    scene.style.transform = `translateY(${-lift * innerHeight * .42}px) scale(${S * (.84 + lift * .16)}) rotateX(${(1 - lift) * 8}deg)`;
+    $('hcopy').style.opacity = 1 - seg(P, .18, .45);
+    $('hcopy').style.transform = `translateY(${-seg(P, .05, .5) * 90}px) scale(${1 - seg(P, .05, .5) * .06})`;
+    $('scue').style.opacity = 1 - seg(P, 0, .08);
+  };
+  $('hero')._onp = p => { P = reduce ? 1 : p; draw(); };
+  if (fine) $('hstage').addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; if (P < .72) draw(); });
+  const introLoop = now => { if (!t0) t0 = now; intro = Math.min(1, (now - t0) / 2200); draw(); if (intro < 1) requestAnimationFrame(introLoop); };
+  requestAnimationFrame(() => { document.body.classList.add('ready'); if (!reduce) requestAnimationFrame(introLoop); else draw(); });
+
+  // ---------- Global: progress bar, nav hide, cursor glow, magnetic buttons ----------
+  let lastY = scrollY;
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $('prog').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    $('nav').classList.toggle('hide', scrollY > lastY && scrollY > 300);
+    lastY = scrollY;
+  };
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+  if (fine && !reduce) {
+    const g = $('cglow');
+    addEventListener('mousemove', e => { g.style.opacity = 1; g.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
+    document.querySelectorAll('.mag').forEach(b => {
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px) scale(1.03)`; });
+      b.addEventListener('mouseleave', () => b.style.transform = '');
+    });
   }
-})();
+
+  // ---------- Item ribbon (real MetaForge prices seen in ArcTrader) ----------
+  const R = [['wolfpack-bp','Wolfpack Blueprint',95],['bettina-iv','Bettina IV',130],['equalizer-bp','Equalizer Blueprint',180],['fireball-burner','Fireball Burner',19],['bobcat-bp','Bobcat Blueprint',165],['silencer-iii','Silencer III',99],['jupiter','Jupiter',1035],['anvil-iv','Anvil IV',260],['rusted-gear','Rusted Gear',68],['venator-iv','Venator IV',128],['metal-parts','Metal Parts',1],['herbal-bandage','Herbal Bandage',8]];
+  const fill = (el, list) => { const h = list.map(d => `<div class="it"><img src="img/tiles/${d[0]}.png" alt=""><b>${d[1]}</b><em>${d[2]}</em></div>`).join(''); el.innerHTML = h + h; };
+  fill($('rt1'), R); fill($('rt2'), [...R].reverse());
+
+  // ---------- Act 2: price verdicts, scrubbed ----------
+  const V = [
+    { img:'wolfpack-bp', name:'Wolfpack Blueprint', sell:'Sell listing · Trader 4', p:95, m:150, cls:'good', st:'GOOD BUY', note:'37% under the 5-day median. Grab it.', wc:'rgba(63,197,122,.16)', pc:'#3FC57A' },
+    { img:'equalizer-bp', name:'Equalizer Blueprint', sell:'Sell listing · Trader 24', p:180, m:100, cls:'bad', st:'BAD BUY', note:'80% over the median. Wait for a better one.', wc:'rgba(239,96,80,.16)', pc:'#ef6050' },
+    { img:'herbal-bandage', name:'Herbal Bandage', sell:'Sell listing · Trader 18', p:500, m:8, cls:'unr', st:'UNREALISTIC', note:'Way off the chart. Left out of the medians.', wc:'rgba(235,179,58,.15)', pc:'#EBB33A' }
+  ];
+  let cur = -1;
+  $('check')._onp = p => {
+    const n = V.length, x = reduce ? 1 : p * n, i = Math.min(n - 1, Math.floor(x)), q = reduce ? 1 : clamp(x - i);
+    const v = V[i];
+    if (i !== cur) { cur = i; $('vimg').src = `img/tiles/${v.img}.png`; $('vname').textContent = v.name; $('vsell').textContent = v.sell; $('vmed').textContent = 'median ' + v.m; $('stamp').className = 'stamp ' + v.cls; $('stamp').textContent = v.st; $('vnote').textContent = v.note; $('awash').style.setProperty('--wc', v.wc); $('pin').style.setProperty('--pc', v.pc); }
+    const travel = ease(q / .55);
+    const target = Math.min(.97, v.p / (v.m * 2));
+    $('pin').style.left = (2 + (target * 100 - 2) * travel) + '%';
+    $('vp').textContent = Math.round(v.p * travel);
+    const on = q > .5 ? 1 : 0;
+    $('stamp').style.setProperty('--sc', on); $('stamp').style.setProperty('--so', on);
+    $('vnote').style.opacity = on;
+    for (let j = 0; j < n; j++) $('d' + j).style.setProperty('--f', j < i ? 1 : j > i ? 0 : q.toFixed(3));
+  };
+
+  // ---------- Bento: live feed, tilt, bars ----------
+  const L = [['wolfpack-bp','Wolfpack Blueprint',95,'good','GOOD BUY'],['bettina-iv','Bettina IV',130,'good','GOOD BUY'],['equalizer-bp','Equalizer Blueprint',180,'bad','BAD BUY'],['fireball-burner','Fireball Burner',19,'fair','FAIR'],['bobcat-bp','Bobcat Blueprint',165,'good','GOOD BUY'],['silencer-iii','Silencer III',99,'good','GOOD BUY'],['jupiter','Jupiter',1035,'fair','FAIR'],['anvil-iv','Anvil IV',260,'bad','BAD BUY'],['herbal-bandage','Herbal Bandage',500,'unr','UNREALISTIC'],['rusted-gear','Rusted Gear',68,'good','GOOD SELL']];
+  const mf = $('mfeed'), rows = [], H = 60; let k = 0;
+  const mk = d => { const e = document.createElement('div'); e.className = 'r'; e.innerHTML = `<img src="img/tiles/${d[0]}.png" alt=""><b>${d[1]}</b><div class="p">${d[2]}<span class="tag ${d[3]}">${d[4]}</span></div>`; return e; };
+  const lay = () => rows.forEach((r, i) => { r.style.transform = `translateY(${i * H}px)`; r.style.opacity = i > 7 ? 0 : 1; });
+  for (let i = 0; i < 8; i++) { const e = mk(L[(i + 3) % L.length]); mf.appendChild(e); rows.push(e); }
+  lay();
+  if (!reduce) setInterval(() => { rows.forEach(r => r.classList.remove('new')); const e = mk(L[k++ % L.length]); e.classList.add('new'); e.style.transform = `translateY(-${H}px)`; e.style.opacity = 0; mf.insertBefore(e, mf.firstChild); rows.unshift(e); requestAnimationFrame(() => requestAnimationFrame(lay)); if (rows.length > 9) { const o = rows.pop(); setTimeout(() => o.remove(), 900); } }, 2200);
+  document.querySelectorAll('.t').forEach(t => t.addEventListener('mousemove', e => { const r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; t.style.setProperty('--x', x + 'px'); t.style.setProperty('--y', y + 'px'); t.style.setProperty('--ry', ((x / r.width - .5) * 6) + 'deg'); t.style.setProperty('--rx', ((.5 - y / r.height) * 6) + 'deg'); }));
+  // Peak-hour shape: bars per hour, busiest hour (19:00) highlighted. Shape only, no numbers shown.
+  const hb = [22,16,12,10,9,10,14,20,26,30,34,38,42,46,50,56,62,72,86,100,92,74,52,34];
+  $('bars').innerHTML = hb.map((v, i) => `<i style="--h:${v}%;transition-delay:${i * 30}ms" class="${i === 19 ? 'hi' : ''}"></i>`).join('');
+
+  // ---------- Promise: words light up one by one ----------
+  const pw = [...$('pw').children];
+  $('promise')._onp = p => { const q = reduce ? 1 : p; pw.forEach((w, i) => w.classList.toggle('on', q > .12 + i * .18)); $('pp').classList.toggle('on', q > .66); };
+
+  window.__tick && window.__tick();
+}
 </script>
 <script src="analytics.js" defer></script>
 </body>
