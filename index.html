@@ -227,6 +227,14 @@ nav .links a { color:#c9c9cf; }
 .stores small { font-size:12px; opacity:.7; font-weight:500; }
 .and-btn { margin-top:14px; }
 .and-btn[hidden], .soon[hidden] { display:none !important; }
+.guides { padding:140px 0 0; max-width:1000px; }
+.gcards { margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+.gcards a { display:block; padding:24px; border-radius:20px; border:1px solid var(--line); background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); color:var(--text); transition:border-color .3s, transform .3s; }
+.gcards a:hover { border-color:rgba(235,179,58,.5); transform:translateY(-2px); }
+.gcards b { display:block; font-size:19px; letter-spacing:-.02em; line-height:1.25; }
+.gcards span { display:block; margin-top:8px; color:var(--muted); font-size:15px; }
+.gcards i { display:block; margin-top:14px; font-style:normal; color:var(--gold); font-size:14px; font-weight:600; }
+.gall { text-align:center; margin-top:18px; font-size:15px; }
 .faqs { padding:160px 0 0; max-width:820px; }
 .faq { margin-top:40px; display:flex; flex-direction:column; gap:10px; }
 .faq details { border-radius:20px; background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border:1px solid var(--line); padding:0 24px; transition:border-color .3s; }
@@ -647,7 +655,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 
 <nav class="top" id="nav"><div class="in">
   <a class="brand" href="./"><img src="img/icon-128.png" alt=""><span>Arc<b>Trader</b></span></a>
-  <div class="links"><a href="#features">Features</a><a href="#video">Video</a><a href="#start">Get started</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#video">Video</a><a href="#start">Get started</a><a href="#faq">FAQ</a><a href="guides/">Guides</a></div>
   <div class="sp-m" style="position:relative">
     <button type="button" class="pill pill-ghost pill-sm" data-contact="cbox" aria-expanded="false" aria-controls="cbox">Contact</button>
     <div class="cbox" id="cbox" role="dialog" aria-label="Contact" hidden><span>Questions, bugs or ideas? Write to us:</span><code class="contact-mail">raidertraiders@gmail.com</code><button type="button" data-copy="raidertraiders@gmail.com">Copy address</button></div>
@@ -701,6 +709,17 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
     </div>
+</section>
+
+<section class="guides wrap" id="guides">
+  <h2 style="text-align:center">Trading guides.</h2>
+  <p class="sub" style="text-align:center;margin:14px auto 0;max-width:640px">Free guides for ARC Raiders trading on MetaForge. Useful with or without the add-on.</p>
+  <div class="gcards">
+    <a href="guides/metaforge-trading-guide/"><b>MetaForge trading guide</b><span>How listings, Seeds, lock-in and Embark IDs work, plus tips for better prices.</span><i>Read guide &rarr;</i></a>
+    <a href="guides/how-to-trade-safely-in-arc-raiders/"><b>How to trade safely</b><span>The in-raid handoff, who drops first, common scams and a checklist.</span><i>Read guide &rarr;</i></a>
+    <a href="guides/arc-raiders-blueprint-value/"><b>What is a blueprint worth?</b><span>Five checks to price any blueprint before you buy or sell.</span><i>Read guide &rarr;</i></a>
+  </div>
+  <p class="gall"><a href="guides/">All guides</a></p>
 </section>
 
 <footer class="fine"><img src="img/icon-128.png" alt="" width="24" height="24"><span>ArcTrader is an unofficial fan tool, not made by or affiliated with MetaForge or Embark Studios. Market data from <a href="https://metaforge.app/arc-raiders">MetaForge</a>. ARC Raiders and all related names and images are trademarks of their respective owners. &middot; <a href="guides/">Trading guides</a> &middot; <a href="privacy-policy.html">Privacy policy</a> &middot; Contact: <span class="contact-mail">raidertraiders@gmail.com</span> <button type="button" class="link-copy" data-copy="raidertraiders@gmail.com">Copy</button></span></footer>
