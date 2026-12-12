@@ -636,6 +636,19 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 @media (max-width:700px) { .shelf .st { --ts:58px; } .shelf { margin-top:-10px; } }
 @media (prefers-reduced-motion:reduce) { .strk { animation:none; } }
 
+/* Floating side phone teaser */
+.fphone { position:fixed; left:18px; bottom:22px; z-index:40; display:flex; align-items:flex-end; gap:12px; padding:12px 16px 12px 12px; border-radius:20px; color:var(--text); background:rgba(20,22,26,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(63,197,122,.35); box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(63,197,122,.12); max-width:300px; opacity:0; transform:translateX(-30px) rotate(-2deg); pointer-events:none; transition:opacity .6s, transform .7s cubic-bezier(.2,1.3,.4,1); }
+.fphone.show { opacity:1; transform:none; pointer-events:auto; animation:fbob 5s ease-in-out .8s infinite; }
+@keyframes fbob { 0%,100% { translate:0 0; } 50% { translate:0 -6px; } }
+.fphone .mini { flex:none; width:58px; aspect-ratio:390/844; border-radius:12px; padding:3px; margin-top:-34px; background:linear-gradient(145deg,#55555e,#141417 40%); box-shadow:0 14px 30px rgba(0,0,0,.6); transform:rotate(-8deg); }
+.fphone .mini img { width:100%; height:100%; object-fit:cover; object-position:top; border-radius:9px; display:block; }
+.fphone b { display:block; font-size:14.5px; line-height:1.25; letter-spacing:-.01em; }
+.fphone small { display:block; margin-top:4px; font-size:12.5px; line-height:1.35; color:#a9e9c4; }
+.fphone .x { position:absolute; top:-9px; right:-9px; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:#1b1c20; color:#b9b9c0; font-size:14px; line-height:1; cursor:pointer; }
+@media (max-width:600px) { .fphone { left:10px; right:auto; bottom:12px; max-width:225px; padding:9px 12px 9px 9px; gap:9px; } .fphone .mini { width:38px; margin-top:-24px; } .fphone b { font-size:13px; } .fphone small { font-size:11.5px; } }
+@media (prefers-reduced-motion:reduce) { .fphone.show { animation:none; } }
+
+
 .hpanel .cn { position:absolute; width:34px; height:34px; border:2px solid var(--gold); opacity:.7; z-index:2; pointer-events:none; }
 .cn.tl { top:18px; left:18px; border-right:0; border-bottom:0; } .cn.tr { top:18px; right:18px; border-left:0; border-bottom:0; }
 .cn.bl { bottom:18px; left:18px; border-right:0; border-top:0; } .cn.br { bottom:18px; right:18px; border-left:0; border-top:0; }
@@ -700,7 +713,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
     <div class="hcta"><a class="pill pill-gold mag" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome" data-goatcounter-title="Add to Chrome button"><img src="img/chrome.svg" alt="" width="22" height="22">Add to Chrome</a>
         <!-- Firefox: paste the addons.mozilla.org link into data-amo-url (on <body>) and every Firefox button goes live. Empty = "soon". -->
         <a class="pill pill-ghost mag ff-btn" data-goatcounter-click="add-to-firefox" data-goatcounter-title="Add to Firefox button"><img src="img/firefox.svg" alt="" width="22" height="22"><span class="ff-label">Add to Firefox</span></a></div>
-      <span class="note">Works with your free MetaForge account &middot; <span id="and-note">Android phones soon</span><span class="fan">Fan-made for ARC Raiders players &middot; not affiliated with Embark Studios or MetaForge</span></span>
+      <span class="note">Works with your free MetaForge account &middot; <a id="and-note" href="#phone-faq" style="color:inherit;text-decoration:underline dotted;text-underline-offset:3px">Android phones soon</a><span class="fan">Fan-made for ARC Raiders players &middot; not affiliated with Embark Studios or MetaForge</span></span>
   </div></div>
   
 </section>
@@ -718,6 +731,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
   </div>
 </section>
 
+<a class="fphone" id="fphone" href="#phone-faq" data-goatcounter-click="phone-teaser" data-goatcounter-title="Floating phone teaser"><span class="mini"><img src="img/phone/market.jpg" alt="" loading="lazy"></span><span><b id="fp-t">Console on? Trade from the couch.</b><small id="fp-s">Phone version coming to Firefox for Android.</small></span><button type="button" class="x" id="fp-x" aria-label="Hide">&times;</button></a>
 <section class="promise1 wrap rv" id="promise"><div class="row"><div><span></span>Free.</div><div><span></span>No ads.</div><div><span></span>No tracking.</div></div><p class="sub">Works with your own MetaForge login. A coffee now and then keeps it going.</p></section>
 
 <section class="steps wrap" id="start">
@@ -735,7 +749,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
       <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
       <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're logged in to. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">Registering on MetaForge</a> is free (Login, then Register on their site). ArcTrader itself has no account. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
       <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox buttons on this page will switch on as soon as it's out.</p></details>
-      <details><summary>Does it work on my phone?</summary><p id="android-faq">On Android, <span id="and-faq-yes">yes</span>: install Firefox from Google Play, then add ArcTrader from Firefox Add-ons. It has its own phone layout with a bottom menu. On iPhone, extensions don't run in Safari, Chrome or Firefox, but ArcTrader works in the Orion browser (beta).</p></details>
+      <details id="phone-faq"><summary>Does it work on my phone?</summary><p id="android-faq">On Android, <span id="and-faq-yes">yes</span>: install Firefox from Google Play, then add ArcTrader from Firefox Add-ons. It has its own phone layout with a bottom menu. On iPhone, extensions don't run in Safari, Chrome or Firefox, but ArcTrader works in the Orion browser (beta).</p></details>
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
     </div>
@@ -830,15 +844,25 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
   }
   if (amo) document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
   if (andUrl) {
-    var b = document.getElementById("android-btn");
-    b.href = andUrl; b.hidden = false;
-    document.getElementById("and-soon").hidden = true;
-    document.getElementById("and-lb").textContent = "Android \u00b7 new";
-    document.getElementById("and-verb").textContent = "now runs";
     document.getElementById("and-note").textContent = "now on Android phones";
+    document.getElementById("fp-t").textContent = "Console on? Trade from the couch.";
+    document.getElementById("fp-s").textContent = "Now on Android, in Firefox.";
+    document.getElementById("fphone").href = andUrl;
   } else {
     document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
   }
+  // Floating phone teaser: shows after the hero, hides while the phone section is on screen, can be closed for the session.
+  (function () {
+    var fp = document.getElementById("fphone"), sec = document.getElementById("phone-faq"), hero = document.getElementById("hero");
+    if (!fp || sessionStorage.getItem("fphoneClosed")) { if (fp) fp.remove(); return; }
+    var pastHero = false, onSec = false;
+    function upd() { fp.classList.toggle("show", pastHero && !onSec); }
+    function onScroll() { var r = hero.getBoundingClientRect(); var v = r.bottom < innerHeight * .35; if (v !== pastHero) { pastHero = v; upd(); } }
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    new IntersectionObserver(function (es) { onSec = es[0].isIntersecting; upd(); }, { threshold: .15 }).observe(sec);
+    document.querySelectorAll('a[href="#phone-faq"]').forEach(function (l) { l.addEventListener("click", function () { document.getElementById("phone-faq").open = true; }); });
+    document.getElementById("fp-x").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); sessionStorage.setItem("fphoneClosed", "1"); fp.remove(); });
+  })();
   // Block copying page text, except the e-mail address (the Copy buttons write to the clipboard themselves).
   document.addEventListener("copy", function (e) {
     var sel = window.getSelection(), node = sel && sel.anchorNode;
