@@ -646,6 +646,13 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 @media (prefers-reduced-motion:reduce) { .hcopy .tag { opacity:1 !important; transform:none !important; } }
 
 .mfl{color:inherit;text-decoration:none} .mfl .arr{display:inline-grid;place-items:center;vertical-align:top;line-height:1;letter-spacing:0;-webkit-text-fill-color:currentColor;transition:color .2s, background .2s;margin:.16em 0 0 .06em;width:2em;height:2em;border:1.5px solid rgba(235,179,58,.55);border-radius:50%;font-size:.15em;font-weight:600;color:var(--gold)} .mfl:hover .arr, .mfl:focus-visible .arr{background:var(--gold);color:#111}
+
+/* zigzag timeline: nodes sit in the gap between text and screen, the line steps across between rows */
+.frows.tl:before { display:none; }
+.r2 .node { left:var(--nx,50%); }
+.tlsvg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.tlsvg path { fill:none; stroke:url(#tlg); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+@media (max-width:900px) { .tlsvg { display:none; } }
 </style>
 </head>
 <body data-amo-url="" data-android-url="">
@@ -863,6 +870,37 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 }
 </script>
 
+<script>
+/* zigzag timeline between the feature rows */
+(function(){
+  const box = document.querySelector('.frows.tl'); if (!box) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'tlsvg'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<defs><linearGradient id="tlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset=".06" stop-color="#a78bfa" stop-opacity=".45"/><stop offset=".5" stop-color="#EBB33A" stop-opacity=".45"/><stop offset=".94" stop-color="#3FC57A" stop-opacity=".45"/><stop offset="1" stop-color="#3FC57A" stop-opacity="0"/></linearGradient></defs><path/>';
+  box.prepend(svg);
+  const path = svg.querySelector('path');
+  function layout() {
+    if (innerWidth <= 900) return;
+    const b = box.getBoundingClientRect(), pts = [];
+    box.querySelectorAll('.r2').forEach(row => {
+      const t = row.querySelector('.ftext').getBoundingClientRect(), s = row.querySelector('.fshot').getBoundingClientRect(), r = row.getBoundingClientRect();
+      const x = (t.right < s.left ? (t.right + s.left) / 2 : (s.right + t.left) / 2) - b.left;
+      row.style.setProperty('--nx', (x - (r.left - b.left)) + 'px');
+      pts.push({ x, y: r.top - b.top + r.height / 2, top: r.top - b.top, bot: r.bottom - b.top });
+    });
+    if (!pts.length) return;
+    const R = 18; let d = 'M' + pts[0].x + ' 0 V' + pts[0].y;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], n = pts[i + 1], my = (a.bot + n.top) / 2, dir = n.x > a.x ? 1 : -1;
+      d += ' V' + (my - R) + ' Q' + a.x + ' ' + my + ' ' + (a.x + dir * R) + ' ' + my + ' H' + (n.x - dir * R) + ' Q' + n.x + ' ' + my + ' ' + n.x + ' ' + (my + R) + ' V' + n.y;
+    }
+    d += ' V' + b.height;
+    path.setAttribute('d', d);
+  }
+  layout(); addEventListener('resize', layout); addEventListener('load', layout);
+  if (window.ResizeObserver) new ResizeObserver(layout).observe(box);
+})();
+</script>
 <script src="analytics.js" defer></script>
 </body>
 </html>
