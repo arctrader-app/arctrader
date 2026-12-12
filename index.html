@@ -66,6 +66,9 @@ nav .links a { color:#c9c9cf; }
 .pill { display:inline-flex; align-items:center; gap:9px; border-radius:999px; font:600 16.5px "Geist",sans-serif; padding:14px 24px; border:0; cursor:pointer; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background .25s; white-space:nowrap; color:var(--text); }
 .pill:hover { transform:scale(1.03); }
 .pill-sm { padding:8px 15px; font-size:13.5px; }
+.pill-sm img, .final .pill-sm img { width:18px; height:18px; }
+@media (max-width:480px) { nav.top .in { gap:8px; padding:0 8px 0 12px; } .nav-get { padding:8px 12px; gap:6px; } .nav-get img { display:none; } }
+@media (max-width:420px) { nav.top .brand span { display:none; } }
 .pill-gold { background:var(--gold); color:#111; }
 .pill-gold:hover { box-shadow:0 0 0 6px rgba(235,179,58,.18); }
 .pill-ghost { background:rgba(255,255,255,.08); }
@@ -685,7 +688,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
     <div class="cbox" id="cbox" role="dialog" aria-label="Contact" hidden><span>Questions, bugs or ideas? Write to us:</span><code class="contact-mail">raidertraiders@gmail.com</code><button type="button" data-copy="raidertraiders@gmail.com">Copy address</button></div>
   </div>
   <a class="pill pill-coffee pill-sm" href="https://www.donably.com/superbe" data-goatcounter-click="donate-nav" data-goatcounter-title="Buy me a coffee (nav)">&#9749;<span class="nav-coffee-t"> Buy me a coffee</span></a>
-  <a class="pill pill-gold pill-sm" href="#start">Get it free</a>
+  <a class="pill pill-gold pill-sm nav-get" id="nav-get" href="https://chromewebstore.google.com/detail/clpgeodkckfminmklikdnkjnplhoankb" data-goatcounter-click="add-to-chrome-nav" data-goatcounter-title="Add to Chrome (nav)"><img src="img/chrome.svg" alt="" width="18" height="18"><span class="nav-get-t">Add to Chrome</span></a>
 </div></nav>
 
 <section class="s-hero wrap" id="hero">
@@ -815,6 +818,16 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
     var l = a.querySelector(".ff-label");
     l.innerHTML = l.textContent.indexOf("Add-ons") >= 0 ? 'Firefox Add-ons <small>soon</small>' : 'Firefox <small>soon</small>';
   });
+  // Top bar button: Chrome store by default; Firefox visitors get "Add to Firefox"
+  // (AMO link when data-amo-url is set, otherwise the Get started steps).
+  if (/firefox|fxios/i.test(navigator.userAgent)) {
+    var nb = document.getElementById("nav-get");
+    nb.querySelector("img").src = "img/firefox.svg";
+    nb.querySelector(".nav-get-t").textContent = "Add to Firefox";
+    nb.href = amo || "#start";
+    nb.setAttribute("data-goatcounter-click", amo ? "add-to-firefox-nav" : "firefox-coming-soon-nav");
+    nb.setAttribute("data-goatcounter-title", "Add to Firefox (nav)");
+  }
   if (amo) document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
   if (andUrl) {
     var b = document.getElementById("android-btn");
