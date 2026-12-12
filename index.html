@@ -390,7 +390,7 @@ nav.top.hide { transform:translateY(-90px); }
 
 /* final ultra */
 .final { isolation:isolate; }
-.final:before { content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:conic-gradient(from var(--ang,0deg), transparent 0 55%, #EBB33A, #a78bfa, transparent 90%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:spin 8s linear infinite; }
+.final:before { content:""; position:absolute; inset:-1px; pointer-events:none; border-radius:inherit; padding:1px; background:conic-gradient(from var(--ang,0deg), transparent 0 55%, #EBB33A, #a78bfa, transparent 90%); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:spin 8s linear infinite; }
 .final .orbit { position:relative; width:180px; height:180px; margin:0 auto; display:grid; place-items:center; }
 .final .orbit i { position:absolute; inset:0; border-radius:50%; border:1px solid rgba(235,179,58,.25); animation:spin2 14s linear infinite; }
 .final .orbit i:nth-child(2) { inset:22px; border-color:rgba(167,139,250,.25); animation-duration:9s; animation-direction:reverse; }
