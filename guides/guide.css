@@ -78,3 +78,14 @@ footer a { color:var(--muted); }
 @media (max-width:600px) { body { font-size:17px; } }
 .nav-get img { width:18px; height:18px; flex:none; }
 @media (max-width:420px) { .nav-get { padding:8px 12px; } .nav-get img { display:none; } }
+
+/* language switch (EN | HU) in the top bar */
+.lang { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font:600 12.5px/1.2 "Geist",sans-serif; flex:none; }
+.lang a { padding:5px 10px; border-radius:999px; color:#a9a9b2; letter-spacing:.04em; text-decoration:none; }
+.lang a:hover { color:#fff; }
+.lang a[aria-current] { background:rgba(255,255,255,.14); color:#fff; }
+@media (max-width:900px) { nav .lang { margin-left:auto; } nav .lang + .pill-coffee { margin-left:0; } }
+@media (max-width:480px) { nav.top .in { gap:10px; } .lang a { padding:5px 9px; } .lang a[aria-current] { display:none; } }
+/* Hungarian pages: short top-bar button text on narrow screens */
+.hu-short { display:none; }
+@media (max-width:1100px) { .nav-get .hu-long { display:none; } .nav-get .hu-short { display:inline; } }
