@@ -76,7 +76,7 @@ T = [
 
     # ---------- features ----------
     ('<span class="vk">Take the tour</span><h2>Everything it does.</h2><p class="sub">Real screens from ArcTrader, explained in plain words.</p>',
-     '<span class="vk">Nézz körül</span><h2>Mindent, amit tud.</h2><p class="sub">Valódi képek az ArcTraderből, egyszerűen elmagyarázva.</p>'),
+     '<span class="vk">Nézz körül</span><h2>Minden, amit tud.</h2><p class="sub">Valódi képek az ArcTraderből, egyszerűen elmagyarázva.</p>'),
     ('<span class="fk">Live market</span><h3>Every MetaForge listing, live.</h3>',
      '<span class="fk">Élő piac</span><h3>Minden MetaForge hirdetés, élőben.</h3>'),
     ('<span>One fast table that refreshes on its own every few seconds.</span>',
@@ -107,7 +107,7 @@ T = [
     ('<b>Jupiter for 520</b><small>46% under the usual price</small>',
      '<b>Jupiter 520-ért</b><small>46%-kal a szokásos ár alatt</small>'),
     ('<span class="fk">Trade chat</span><h3>Deal it out next to the market.</h3>',
-     '<span class="fk">Trade chat</span><h3>Alkudj meg a piac mellett.</h3>'),
+     '<span class="fk">Trade chat</span><h3>Alkudj anélkül, hogy elhagynád a piacot.</h3>'),
     ('<span>Your MetaForge messages, live, with sound alerts.</span>',
      '<span>A MetaForge üzeneteid élőben, hangjelzéssel.</span>'),
     ('<span>See when you and the other trader have locked in.</span>',
@@ -123,6 +123,8 @@ T = [
     ('<span>Sell it or recycle it? Market and vendor value side by side.</span>',
      '<span>Eladod vagy szétszeded? A piaci és a kereskedői érték egymás mellett.</span>'),
     ('<span>List an item on MetaForge in a click.</span>', '<span>Egy kattintással meghirdetheted a MetaForge-on.</span>'),
+    ('<span>Needs your stash linked to MetaForge (with their MetaForge Bridge app).</span>',
+     '<span>Ehhez a stashedet össze kell kapcsolnod a MetaForge-dzsal (a MetaForge Bridge alkalmazással).</span>'),
     ('alt="ArcTrader Inventory"', 'alt="ArcTrader inventory"'),
     ('<b>Quest item</b>&nbsp;keep it', '<b>Küldetéstárgy</b>&nbsp;tartsd meg'),
     ('<span class="fk">Sell to buyers</span><h3>Buyers paying more than the market.</h3>',
