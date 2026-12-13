@@ -6,8 +6,12 @@
   if (!b || !/firefox|fxios/i.test(navigator.userAgent)) return;
   var img = b.querySelector("img");
   img.src = img.getAttribute("src").replace("chrome.svg", "firefox.svg");
-  b.querySelector(".nav-get-t").textContent = "Add to Firefox";
-  b.href = img.getAttribute("src").replace("img/firefox.svg", "#start");
+  var hu = document.documentElement.lang === "hu";
+  var t = b.querySelector(".nav-get-t");
+  if (hu) t.innerHTML = '<span class="hu-long">Hozzáadás a Firefoxhoz</span><span class="hu-short">Telepítés</span>';
+  else t.textContent = "Add to Firefox";
+  // data-start (Hungarian pages) points at the Hungarian home page's Get started steps.
+  b.href = b.getAttribute("data-start") || img.getAttribute("src").replace("img/firefox.svg", "#start");
   b.setAttribute("data-goatcounter-click", b.getAttribute("data-goatcounter-click").replace("add-to-chrome", "add-to-firefox"));
   b.setAttribute("data-goatcounter-title", "Add to Firefox (guide nav)");
 })();
