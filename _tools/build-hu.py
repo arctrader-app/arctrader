@@ -44,9 +44,8 @@ T = [
     ('"name": "ArcTrader",\n  "url": "https://arctrader.app/"', '"name": "ArcTrader",\n  "inLanguage": ["en", "hu"],\n  "url": "https://arctrader.app/"'),
 
     # ---------- top bar ----------
-    ('<a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="hu/" hreflang="hu" lang="hu" data-goatcounter-click="lang-hu" data-goatcounter-title="Switch to Hungarian">HU</a>',
-     '<a href="../" hreflang="en" lang="en" data-goatcounter-click="lang-en" data-goatcounter-title="Switch to English">EN</a><a href="./" hreflang="hu" lang="hu" aria-current="page">HU</a>'),
-    ('aria-label="Language"', 'aria-label="Nyelv"'),
+    ('<details class="lang"><summary aria-label="Language: English"><span class="fl fl-gb"></span><span class="lc">EN</span><svg class="car" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lmenu"><a href="./" hreflang="en" lang="en" aria-current="page"><span class="fl fl-gb"></span>English</a><a href="hu/" hreflang="hu" lang="hu" data-goatcounter-click="lang-hu" data-goatcounter-title="Switch to Hungarian"><span class="fl fl-hu"></span>Magyar</a></div></details>',
+     '<details class="lang"><summary aria-label="Nyelv: magyar"><span class="fl fl-hu"></span><span class="lc">HU</span><svg class="car" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lmenu"><a href="../" hreflang="en" lang="en" data-goatcounter-click="lang-en" data-goatcounter-title="Switch to English"><span class="fl fl-gb"></span>English</a><a href="./" hreflang="hu" lang="hu" aria-current="page"><span class="fl fl-hu"></span>Magyar</a></div></details>'),
     ('<div class="links"><a href="#features">Features</a><a href="#video">Video</a><a href="#start">Get started</a><a href="#faq">FAQ</a><a href="guides/">Guides</a></div>',
      '<div class="links"><a href="#features">Funkciók</a><a href="#video">Videó</a><a href="#start">Kezdés</a><a href="#faq">GYIK</a><a href="guides/">Útmutatók</a></div>'),
     ('data-contact="cbox" aria-expanded="false" aria-controls="cbox">Contact</button>',

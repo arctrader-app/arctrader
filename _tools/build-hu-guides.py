@@ -320,9 +320,9 @@ def build(page):
 <nav class="top"><div class="in">
   <a class="brand" href="{H}"><img src="{R}img/icon-128.png" alt="" width="26" height="26"><span>Arc<b>Trader</b></span></a>
   <div class="links"><a href="{H}#features">Funkciók</a><a href="{H}#video">Videó</a><a href="{H}#start">Kezdés</a><a href="{H}#faq">GYIK</a><a{on} href="{H}guides/">Útmutatók</a></div>
-  <div class="lang" role="navigation" aria-label="Nyelv"><a href="{R}guides/{slug}" hreflang="en" lang="en" data-goatcounter-click="lang-en-guides" data-goatcounter-title="Switch to English (guides)">EN</a><a href="./" hreflang="hu" lang="hu" aria-current="page">HU</a></div>
   <a class="pill pill-coffee" href="https://www.donably.com/superbe" data-goatcounter-click="donate-nav-guides" data-goatcounter-title="Buy me a coffee (guides nav)">&#9749;<span class="nav-coffee-t"> Hívj meg egy kávéra</span></a>
   <a class="pill pill-gold nav-get" id="nav-get" href="{CHROME}" data-start="{H}#start" data-goatcounter-click="add-to-chrome-nav-guide-hu-{gc}" data-goatcounter-title="Add to Chrome (HU guide nav)"><img src="{R}img/chrome.svg" alt="" width="18" height="18"><span class="nav-get-t"><span class="hu-long">Hozzáadás a Chrome-hoz</span><span class="hu-short">Telepítés</span></span></a>
+  <details class="lang"><summary aria-label="Nyelv: magyar"><span class="fl fl-hu"></span><span class="lc">HU</span><svg class="car" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="lmenu"><a href="{R}guides/{slug}" hreflang="en" lang="en" data-goatcounter-click="lang-en-guides" data-goatcounter-title="Switch to English (guides)"><span class="fl fl-gb"></span>English</a><a href="./" hreflang="hu" lang="hu" aria-current="page"><span class="fl fl-hu"></span>Magyar</a></div></details>
 </div></nav>
 <main>
 {crumbs}
