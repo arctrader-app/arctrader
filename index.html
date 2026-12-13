@@ -6,6 +6,9 @@
 <title>ArcTrader: ARC Raiders Trading Tool and Price Checker for MetaForge (free)</title>
 <meta name="description" content="Free ARC Raiders trading add-on for MetaForge: live item prices, a good buy / bad buy check on every listing, blueprint price history, sniper alerts and trade chat.">
 <link rel="canonical" href="https://arctrader.app/">
+<link rel="alternate" hreflang="en" href="https://arctrader.app/">
+<link rel="alternate" hreflang="hu" href="https://arctrader.app/hu/">
+<link rel="alternate" hreflang="x-default" href="https://arctrader.app/">
 <link rel="icon" href="img/icon-128.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ArcTrader for MetaForge: ARC Raiders trading tool">
@@ -685,6 +688,14 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 .slim li svg { width:20px; height:20px; padding:3px; border-radius:50%; flex:none; color:var(--green); background:rgba(63,197,122,.14); }
 @media (max-width:860px) { .slim .sb { grid-template-columns:1fr; padding:24px 22px; gap:20px; } }
 
+/* language switch (EN | HU) in the top bar */
+.lang { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); font:600 12.5px "Geist",sans-serif; flex:none; }
+.lang a { padding:5px 10px; border-radius:999px; color:#a9a9b2; letter-spacing:.04em; transition:background .2s, color .2s; }
+.lang a:hover { color:#fff; }
+.lang a[aria-current] { background:rgba(255,255,255,.14); color:#fff; }
+@media (max-width:900px) { nav .lang { margin-left:auto; } nav .lang + .sp-m { margin-left:0; } }
+@media (max-width:480px) { .lang a { padding:5px 9px; } .lang a[aria-current] { display:none; } }
+@media (max-width:380px) { nav.top .in { gap:5px; padding:0 6px 0 10px; } nav.top .pill-sm { padding:8px 10px; } .lang a { padding:5px 7px; } }
 </style>
 </head>
 <body data-amo-url="" data-android-url="">
@@ -696,6 +707,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 <nav class="top" id="nav"><div class="in">
   <a class="brand" href="./"><img src="img/icon-128.png" alt=""><span>Arc<b>Trader</b></span></a>
   <div class="links"><a href="#features">Features</a><a href="#video">Video</a><a href="#start">Get started</a><a href="#faq">FAQ</a><a href="guides/">Guides</a></div>
+  <div class="lang" role="navigation" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="hu/" hreflang="hu" lang="hu" data-goatcounter-click="lang-hu" data-goatcounter-title="Switch to Hungarian">HU</a></div>
   <div class="sp-m" style="position:relative">
     <button type="button" class="pill pill-ghost pill-sm" data-contact="cbox" aria-expanded="false" aria-controls="cbox">Contact</button>
     <div class="cbox" id="cbox" role="dialog" aria-label="Contact" hidden><span>Questions, bugs or ideas? Write to us:</span><code class="contact-mail">raidertraiders@gmail.com</code><button type="button" data-copy="raidertraiders@gmail.com">Copy address</button></div>
@@ -863,6 +875,10 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
     document.querySelectorAll('a[href="#phone-faq"]').forEach(function (l) { l.addEventListener("click", function () { document.getElementById("phone-faq").open = true; }); });
     document.getElementById("fp-x").addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); sessionStorage.setItem("fphoneClosed", "1"); fp.remove(); });
   })();
+  // Language switch keeps the section you are looking at (#features, #faq ...)
+  document.querySelectorAll(".lang a:not([aria-current])").forEach(function (a) {
+    a.addEventListener("click", function () { if (location.hash) a.href = a.getAttribute("href").split("#")[0] + location.hash; });
+  });
   // Block copying page text, except the e-mail address (the Copy buttons write to the clipboard themselves).
   document.addEventListener("copy", function (e) {
     var sel = window.getSelection(), node = sel && sel.anchorNode;
