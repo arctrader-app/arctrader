@@ -2,6 +2,9 @@
 // Chrome Web Store; Firefox visitors see "Add to Firefox" and land on the
 // Get started steps of the home page (which knows whether the Firefox version is live).
 (function () {
+  // Language menu: close when clicking elsewhere or pressing Escape
+  document.addEventListener("click", function (e) { document.querySelectorAll("details.lang[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.querySelectorAll("details.lang[open]").forEach(function (d) { d.open = false; d.querySelector("summary").focus(); }); });
   var b = document.getElementById("nav-get");
   if (!b || !/firefox|fxios/i.test(navigator.userAgent)) return;
   var img = b.querySelector("img");
