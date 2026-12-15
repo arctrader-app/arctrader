@@ -786,7 +786,7 @@ document.querySelectorAll(".shelf .strk").forEach(function (t) { var s = t.inner
       <details><summary>Ingyenes az ArcTrader?</summary><p>Igen, teljesen. Nincs reklám, semmi nincs fizetőfal mögé zárva. Ha időt spórolsz vele, vagy hoz pár extra coint, egy kávénak mindig örülünk.</p></details>
       <details><summary>Kell hozzá MetaForge-fiók?</summary><p>Böngészéshez nem. A piac, az ajánlatok, az ártörténet és a sniper azonnal működik. Az inventoryhoz, a hirdetéseidhez, a Trade Chathez és a Profitkövetőhöz az ArcTrader azt a MetaForge-fiókot használja, amivel be vagy jelentkezve. Még nincs fiókod? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">A MetaForge regisztráció</a> ingyenes (az oldalukon Login, majd Register). Magához az ArcTraderhez nincs fiók. A részletek az <a href="../privacy-policy.html">adatvédelmi tájékoztatóban</a> vannak (angolul).</p></details>
       <details><summary>Működik Firefoxban?</summary><p id="ff-faq">A Firefox-verzió úton van. Az oldalon lévő Firefox gombok azonnal működni kezdenek, amint megjelenik.</p></details>
-      <details id="phone-faq"><summary>Működik a telefonomon?</summary><p id="android-faq">Androidon <span id="and-faq-yes">igen</span>: telepítsd a Firefoxot a Google Playből, aztán add hozzá az ArcTradert a Firefox Add-ons oldalról. Saját telefonos nézete van, alsó menüvel. iPhone-on a Safari, a Chrome és a Firefox nem futtat bővítményeket, de az ArcTrader működik az Orion böngészőben (béta).</p></details>
+      <details id="phone-faq"><summary>Működik a telefonomon?</summary><p id="android-faq"><span id="and-faq-yes">Igen</span>, saját telefonos nézettel és alsó menüvel. <b>Android:</b> telepítsd a Firefoxot a Google Playből, aztán add hozzá az ArcTradert a <a href="https://addons.mozilla.org/android/addon/arctrader/">Firefox Add-ons</a> oldalról. <b>iPhone:</b> telepítsd az ingyenes <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200">Orion böngészőt</a> az App Store-ból, nyisd meg benne az <a href="https://addons.mozilla.org/firefox/addon/arctrader/">ArcTrader Firefox Add-ons oldalát</a>, és add hozzá onnan. (iPhone-on a Safari, a Chrome és a Firefox nem futtat bővítményeket.)</p></details>
       <details><summary>Hivatalos?</summary><p>Nem. Az ArcTrader rajongói eszköz, nem a MetaForge vagy az Embark Studios készítette, és nem is áll kapcsolatban velük. Minden piaci adat a MetaForge-ról jön, az érdem az övék.</p></details>
       <details><summary>Hibát találtál, vagy van egy ötleted?</summary><p>A Kapcsolat gombbal kimásolhatod a címünket, vagy írj a raidertraiders@gmail.com címre (magyarul is). Minden üzenetet elolvasunk.</p></details>
     </div>
@@ -881,12 +881,11 @@ document.querySelectorAll(".shelf .strk").forEach(function (t) { var s = t.inner
   }
   if (amo) document.getElementById("ff-faq").innerHTML = 'Igen. Töltsd le a <a href="' + amo + '">Firefox Add-ons</a> oldalról.';
   if (andUrl) {
-    document.getElementById("and-note").textContent = "már Android telefonon is";
+    document.getElementById("and-note").textContent = "Androidon és iPhone-on is";
     document.getElementById("fp-t").textContent = "Konzolozol? Kereskedj a kanapéról.";
-    document.getElementById("fp-s").textContent = "Már Androidon is, Firefoxban.";
-    document.getElementById("fphone").href = andUrl;
+    document.getElementById("fp-s").textContent = "Android: Firefox. iPhone: Orion böngésző.";
   } else {
-    document.getElementById("and-faq-yes").textContent = "nagyon hamarosan, a következő frissítéssel";
+    document.getElementById("and-faq-yes").textContent = "Nagyon hamarosan";
   }
   // Floating phone teaser: shows after the hero, hides while the phone section is on screen, can be closed for the session.
   (function () {
