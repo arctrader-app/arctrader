@@ -778,7 +778,7 @@ document.querySelectorAll(".shelf .strk").forEach(function (t) { var s = t.inner
       <details><summary>Is ArcTrader free?</summary><p>Yes, completely. No ads, nothing locked behind a paywall. If it saves you time or earns you a few extra coins, a coffee is always appreciated.</p></details>
       <details><summary>Do I need a MetaForge account?</summary><p>Not for browsing. The market, deals, price history and sniper work straight away. For your inventory, listings, Trade Chat and Profit Tracker, ArcTrader uses the MetaForge account you're logged in to. No account yet? <a href="https://metaforge.app/arc-raiders/market?arctrader_register=1" target="_blank" rel="noopener" data-goatcounter-click="register-metaforge-faq" data-goatcounter-title="Register on MetaForge (FAQ)">Registering on MetaForge</a> is free (Login, then Register on their site). ArcTrader itself has no account. The <a href="privacy-policy.html">privacy policy</a> has the details.</p></details>
       <details><summary>Does it work in Firefox?</summary><p id="ff-faq">A Firefox version is on its way. The Firefox buttons on this page will switch on as soon as it's out.</p></details>
-      <details id="phone-faq"><summary>Does it work on my phone?</summary><p id="android-faq">On Android, <span id="and-faq-yes">yes</span>: install Firefox from Google Play, then add ArcTrader from Firefox Add-ons. It has its own phone layout with a bottom menu. On iPhone, extensions don't run in Safari, Chrome or Firefox, but ArcTrader works in the Orion browser (beta).</p></details>
+      <details id="phone-faq"><summary>Does it work on my phone?</summary><p id="android-faq"><span id="and-faq-yes">Yes</span>, with its own phone layout and a bottom menu. <b>Android:</b> install Firefox from Google Play, then add ArcTrader from <a href="https://addons.mozilla.org/android/addon/arctrader/">Firefox Add-ons</a>. <b>iPhone:</b> install the free <a href="https://apps.apple.com/app/orion-browser-by-kagi/id1484498200">Orion browser</a> from the App Store, open <a href="https://addons.mozilla.org/firefox/addon/arctrader/">ArcTrader on Firefox Add-ons</a> in Orion and add it there. (Safari, Chrome and Firefox on iPhone can't run add-ons.)</p></details>
       <details><summary>Is it official?</summary><p>No. ArcTrader is a fan-made tool and isn't made by or affiliated with MetaForge or Embark Studios. All the market data comes from MetaForge, and they deserve the credit for it.</p></details>
       <details><summary>Found a bug or have an idea?</summary><p>Hit the Contact button to copy our address, or write to raidertraiders@gmail.com. Every message gets read.</p></details>
     </div>
@@ -873,12 +873,11 @@ document.querySelectorAll(".shelf .strk").forEach(function (t) { var s = t.inner
   }
   if (amo) document.getElementById("ff-faq").innerHTML = 'Yes. Get it from <a href="' + amo + '">Firefox Add-ons</a>.';
   if (andUrl) {
-    document.getElementById("and-note").textContent = "now on Android phones";
+    document.getElementById("and-note").textContent = "on Android and iPhone too";
     document.getElementById("fp-t").textContent = "Console on? Trade from the couch.";
-    document.getElementById("fp-s").textContent = "Now on Android, in Firefox.";
-    document.getElementById("fphone").href = andUrl;
+    document.getElementById("fp-s").textContent = "Android: Firefox. iPhone: Orion browser.";
   } else {
-    document.getElementById("and-faq-yes").textContent = "very soon, with the next update";
+    document.getElementById("and-faq-yes").textContent = "Very soon";
   }
   // Floating phone teaser: shows after the hero, hides while the phone section is on screen, can be closed for the session.
   (function () {
