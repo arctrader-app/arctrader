@@ -641,7 +641,7 @@ nav.top .in { backdrop-filter:saturate(160%) blur(12px); -webkit-backdrop-filter
 @media (prefers-reduced-motion:reduce) { .strk { animation:none; } }
 
 /* Floating side phone teaser */
-.fphone { position:fixed; left:18px; bottom:22px; z-index:40; display:flex; align-items:flex-end; gap:12px; padding:12px 16px 12px 12px; border-radius:20px; color:var(--text); background:rgba(20,22,26,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(63,197,122,.35); box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(63,197,122,.12); max-width:300px; opacity:0; transform:translateX(-30px) rotate(-2deg); pointer-events:none; transition:opacity .6s, transform .7s cubic-bezier(.2,1.3,.4,1); }
+.fphone { position:fixed; left:18px; bottom:76px; z-index:40; display:flex; align-items:flex-end; gap:12px; padding:12px 16px 12px 12px; border-radius:20px; color:var(--text); background:rgba(20,22,26,.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(63,197,122,.35); box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 40px rgba(63,197,122,.12); max-width:300px; opacity:0; transform:translateX(-30px) rotate(-2deg); pointer-events:none; transition:opacity .6s, transform .7s cubic-bezier(.2,1.3,.4,1); }
 .fphone.show { opacity:1; transform:none; pointer-events:auto; animation:fbob 5s ease-in-out .8s infinite; }
 @keyframes fbob { 0%,100% { translate:0 0; } 50% { translate:0 -6px; } }
 .fphone .mini { flex:none; width:58px; aspect-ratio:390/844; border-radius:12px; padding:3px; margin-top:-34px; background:linear-gradient(145deg,#55555e,#141417 40%); box-shadow:0 14px 30px rgba(0,0,0,.6); transform:rotate(-8deg); }
